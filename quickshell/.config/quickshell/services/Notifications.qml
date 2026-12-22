@@ -20,6 +20,7 @@ Singleton {
 
     NotificationServer {
         id: server
+        actionsSupported: true
         onNotification: notification => {
             notification.tracked = true;
             notification.closed.connect(() => root.hidePopup(notification));

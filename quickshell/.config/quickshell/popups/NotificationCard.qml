@@ -8,6 +8,7 @@ Rectangle {
     required property Notification modelData
     property bool closing: false
     property bool dismissed: false
+    property NotificationAction action: null
     implicitWidth: 360
     implicitHeight: content.implicitHeight + 24
     radius: 12
@@ -17,14 +18,21 @@ Rectangle {
     Component.onCompleted: slide.x = 0
 
     function close(dismiss) {
+        if (closing)
+            return;
         dismissed = dismiss;
         closing = true;
         slide.x = 372;
     }
 
+    function run(chosen) {
+        action = chosen;
+        close(false);
+    }
     function finish() {
+        action?.invoke();
         if (dismissed)
-            modelData.dismiss();
+            modelData?.dismiss();
         else
             Notifications.hidePopup(modelData);
     }
@@ -50,6 +58,12 @@ Rectangle {
         running: true
         onTriggered: root.close(false)
     }
+
+    MouseArea {
+        anchors.fill: parent
+        onClicked: root.close(true)
+    }
+
     Column {
         id: content
         anchors.left: parent.left
@@ -71,10 +85,37 @@ Rectangle {
             font.bold: false
             wrapMode: Text.Wrap
         }
-    }
 
-    MouseArea {
-        anchors.fill: parent
-        onClicked: root.close(true)
+        Row {
+            spacing: 8
+            topPadding: 6
+            visible: buttons.count > 0
+
+            Repeater {
+                id: buttons
+                model: root.modelData?.actions ?? []
+
+                Rectangle {
+                    id: button
+                    required property NotificationAction modelData
+                    implicitWidth: label.implicitWidth + 24
+                    implicitHeight: 28
+                    radius: height / 2
+                    color: Theme.accent
+
+                    BarText {
+                        id: label
+                        anchors.centerIn: parent
+                        text: button.modelData.text
+                        font.pixelSize: 14
+                        color: Theme.background
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: root.run(button.modelData)
+                    }
+                }
+            }
+        }
     }
 }
