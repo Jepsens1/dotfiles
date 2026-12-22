@@ -6,14 +6,12 @@ BarModule {
     id: root
     textSize: 22
     property var icons: ({
-        "none": "󰂜",
-        "notification": "󱅫",
-        "dnd-none":"󰪓",
-        "dnd-notification": "󰂠",
-    })
+            "none": "󰂜",
+            "notification": "󱅫",
+            "dnd-none": "󰪓",
+            "dnd-notification": "󰂠"
+        })
     property string status: "none"
-
-
 
     text: root.icons[root.status] ?? root.icons["none"]
     moduleColor: Theme.foreground

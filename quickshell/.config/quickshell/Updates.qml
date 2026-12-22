@@ -7,8 +7,8 @@ Singleton {
     id: root
     property int count: 0
 
-    function refresh () {
-        check.running = true
+    function refresh() {
+        check.running = true;
     }
 
     Process {
@@ -20,7 +20,7 @@ Singleton {
     }
 
     Timer {
-        interval: 3600000 
+        interval: 3600000
         running: true
         repeat: true
         triggeredOnStart: true

@@ -36,9 +36,9 @@ Rectangle {
                     anchors.fill: parent
                     onClicked: mouse => {
                         if (mouse.button === Qt.RightButton)
-                            menu.open()
+                            menu.open();
                         else
-                            icon.modelData.activate()
+                            icon.modelData.activate();
                     }
                 }
             }

@@ -2,7 +2,15 @@ import Quickshell
 import QtQuick
 
 BarModule {
-    text: Audio.muted ? "Muted" : Math.round(Audio.volume * 100) + "%"
+    function volumeIcon() {
+        if (Audio.muted || Audio.volume === 0)
+            return "";
+        if (Audio.volume < 0.5)
+            return "";
+        return "";
+    }
+
+    text: Audio.muted ? volumeIcon() : (Audio.volume * 100).toFixed(2) + "% " + volumeIcon()
     moduleColor: Audio.muted ? Theme.red : Theme.teal
     onClicked: mouse => {
         if (mouse.button === Qt.RightButton)

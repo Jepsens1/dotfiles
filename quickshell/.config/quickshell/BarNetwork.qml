@@ -3,6 +3,7 @@ import QtQuick
 
 BarModule {
     property NetworkDevice device: Networking.devices.values.find(d => d.connected) ?? null
-    text: device?.name ?? "Disconnected"
+    property string icon: device?.type === DeviceType.Wifi ? " " : " 󰈀"
+    text: device ? device.name + icon : "Disconnected"
     moduleColor: device ? Theme.magenta : Theme.red
 }
