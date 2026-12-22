@@ -1,5 +1,6 @@
 import Quickshell.Networking
 import QtQuick
+import qs.services
 
 BarModule {
     readonly property NetworkDevice device: Networking.devices.values.find(d => d.connected) ?? null

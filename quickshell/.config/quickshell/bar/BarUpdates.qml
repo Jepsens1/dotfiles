@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import qs.services
 
 BarModule {
     visible: Updates.count > 0

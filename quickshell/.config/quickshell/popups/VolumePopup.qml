@@ -1,5 +1,7 @@
 import Quickshell
 import QtQuick
+import qs.services
+import qs.bar
 
 PanelWindow {
     id: root

@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
+import qs.services
 
 PanelWindow {
     anchors.top: true

@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import qs.services
 
 BarModule {
     text: (Cpu.usage * 100).toFixed(2) + "% "
