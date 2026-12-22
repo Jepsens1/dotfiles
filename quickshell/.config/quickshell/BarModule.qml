@@ -3,6 +3,7 @@ import QtQuick
 Rectangle {
     id: root
     property alias text: label.text
+    property alias textSize: label.font.pixelSize
     property color moduleColor: Theme.foreground
     property real maxTextWidth: 1000
     signal clicked(var mouse)

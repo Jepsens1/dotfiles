@@ -10,11 +10,15 @@ PanelWindow {
     color: "transparent"
     margins.bottom: 7
 
-    BarWorkspaces {
+    RowLayout {
         anchors.left: parent.left
         anchors.leftMargin: 12
         anchors.verticalCenter: parent.verticalCenter
+        spacing: 16
+        BarLauncher {}
+        BarWorkspaces {}
     }
+
     SystemClock {
         id: clock
         precision: SystemClock.Minutes
@@ -32,6 +36,13 @@ PanelWindow {
         anchors.leftMargin: 9
         anchors.verticalCenter: parent.verticalCenter
     }
+
+    BarNotifications {
+        anchors.right: clockText.left
+        anchors.rightMargin: 9
+        anchors.verticalCenter: parent.verticalCenter
+    }
+
     RowLayout {
         anchors.right: parent.right
         anchors.rightMargin: 12
