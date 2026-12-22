@@ -13,7 +13,7 @@ PanelWindow {
         {
             icon: "󰌾",
             text: "Lock",
-            command: ["hyprlock"]
+            command: ["uwsm", "app", "--", "hyprlock"]
         },
         {
             icon: "󰍃",
@@ -39,7 +39,7 @@ PanelWindow {
 
     function run(index) {
         root.visible = false;
-        console.log(root.entries[index].command);
+        Quickshell.execDetached(root.entries[index].command);
     }
 
     visible: false
