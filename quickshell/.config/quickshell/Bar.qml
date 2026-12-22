@@ -42,12 +42,20 @@ PanelWindow {
     anchors.right: parent.right
     anchors.rightMargin: 12
     anchors.verticalCenter: parent.verticalCenter
-}
+    }
 
     Text {
+        id: clockText
         text: Qt.formatDateTime(clock.date, "ddd, d. MMMM, HH:mm")
         color: Theme.foreground
         anchors.centerIn: parent
     }
+
+    BarMedia {
+        anchors.left: clockText.right
+        anchors.leftMargin: 16
+        anchors.verticalCenter: parent.verticalCenter
+    }
+
 
 }
