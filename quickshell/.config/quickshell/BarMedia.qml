@@ -1,16 +1,9 @@
 import QtQuick
 
-BarText {
+BarModule {
     visible: Media.player !== null
     text: (Media.player?.trackArtist ?? "") + " - " + (Media.player?.trackTitle ?? "")
-    color: Media.player?.isPlaying ? Theme.foreground : Theme.comment
-
-    width: Math.min(implicitWidth, 300)
-    elide: Text.ElideRight
-
-    MouseArea {
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        onClicked: Media.player.togglePlaying()
-    }
+    moduleColor: Media.player?.isPlaying ? Theme.purple : Theme.comment
+    maxTextWidth: 300
+    onClicked: Media.player.togglePlaying()
 }

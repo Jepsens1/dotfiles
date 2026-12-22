@@ -1,19 +1,14 @@
 import Quickshell
 import QtQuick
 
-BarText {
+BarModule {
     text: Audio.muted ? "Muted" : Math.round(Audio.volume * 100) + "%"
-
-    MouseArea {
-        anchors.fill: parent
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        cursorShape: Qt.PointingHandCursor
-        onClicked: mouse => {
-            if (mouse.button === Qt.RightButton)
-                Audio.toggleMute();
-            else
-                Quickshell.execDetached(["pavucontrol"]);
-        }
-        onWheel: wheel => Audio.changeVolume(wheel.angleDelta.y / 120 * 0.01)
+    moduleColor: Audio.muted ? Theme.red : Theme.teal
+    onClicked: mouse => {
+        if (mouse.button === Qt.RightButton)
+            Audio.toggleMute();
+        else
+            Quickshell.execDetached(["pavucontrol"]);
     }
+    onScrolled: wheel => Audio.changeVolume(wheel.angleDelta.y / 120 * 0.01)
 }

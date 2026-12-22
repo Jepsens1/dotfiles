@@ -10,6 +10,11 @@ Singleton {
     property color gutter: colors.gutter
     property color comment: colors.comment
     property color red: colors.red
+    property color yellow: colors.yellow
+    property color orange: colors.orange
+    property color magenta: colors.magenta
+    property color teal: colors.teal
+    property color purple: colors.purple
 
     FileView {
         path: Quickshell.env("HOME") + "/.cache/theme/colors.json"
@@ -24,6 +29,11 @@ Singleton {
             property color gutter: "#3b4261"
             property color comment: "#565f89"
             property color red: "#f7768e"
+            property color yellow: "#e0af68"
+            property color orange: "#ff9e64"
+            property color magenta: "#bb9af7"
+            property color teal: "#1abc9c"
+            property color purple: "#9d7cd8"
         }
     }
 }
