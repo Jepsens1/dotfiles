@@ -21,7 +21,7 @@ PanelWindow {
     Rectangle {
         id: box
         width: parent.width
-        height: title.height + list.height + 44
+        height: title.height + scroll.height + 44
         radius: 12
         color: Theme.background
         border.width: 1
@@ -34,21 +34,30 @@ PanelWindow {
             anchors.margins: 16
             text: "Notifications"
         }
-        Column {
-            id: list
+        Flickable {
+            id: scroll
             anchors.top: title.bottom
             anchors.left: parent.left
+            anchors.right: parent.right
             anchors.topMargin: 12
             anchors.leftMargin: 16
-            spacing: 8
+            anchors.rightMargin: 16
+            height: Math.min(list.height, 600)
+            contentHeight: list.height
+            clip: true
 
-            Repeater {
-                model: ScriptModel {
-                    values: [...Notifications.all].reverse()
-                }
+            Column {
+                id: list
+                spacing: 8
 
-                NotificationCard {
-                    inPanel: true
+                Repeater {
+                    model: ScriptModel {
+                        values: [...Notifications.all].reverse()
+                    }
+
+                    NotificationCard {
+                        inPanel: true
+                    }
                 }
             }
         }
