@@ -20,7 +20,7 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
 hl.bind("Print", hl.dsp.exec_cmd('grim - | swappy -f -'))
 
 -- Notification Center
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(swaync))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(notifications))
 
 -- Move focus with mainMod + vim keys
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))

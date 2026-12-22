@@ -1,5 +1,6 @@
 pragma Singleton
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Notifications
 import QtQuick
 
@@ -26,6 +27,13 @@ Singleton {
     function toggleDnd() {
     }
 
+    IpcHandler {
+        target: "notifications"
+
+        function toggle(): void {
+            root.togglePanel();
+        }
+    }
     NotificationServer {
         id: server
         actionsSupported: true
