@@ -38,6 +38,7 @@ PanelWindow {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 9
 
+        BarUpdates {}
         BarCpu {}
         BarVolume {}
         BarNetwork {}
