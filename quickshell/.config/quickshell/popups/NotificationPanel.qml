@@ -32,7 +32,21 @@ PanelWindow {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.margins: 16
-            text: "Notifications"
+            text: Notifications.count > 0 ? "Notifications" : "Empty"
+        }
+
+        BarText {
+            anchors.top: parent.top
+            anchors.right: parent.right
+            anchors.margins: 16
+            text: "Clear all"
+            color: Theme.accent
+            visible: Notifications.count > 0
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: Notifications.clearAll()
+            }
         }
         Flickable {
             id: scroll

@@ -14,6 +14,11 @@ Singleton {
     function hidePopup(notification) {
         root.popups = root.popups.filter(n => n !== notification);
     }
+
+    function clearAll() {
+        for (const notification of [...root.all])
+            notification.dismiss();
+    }
     function togglePanel() {
         root.panelOpen = !root.panelOpen;
     }
