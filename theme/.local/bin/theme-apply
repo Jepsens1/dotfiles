@@ -55,6 +55,7 @@ OPENCODE_TUI = Path.home() / ".config/opencode/tui.json"
 AWWW = ["awww", "img", "--transition-type", "center", "--transition-fps", "60"]
 HYPRLOCK_BG = Path.home() / ".config/theme/scripts/update-hyprlock-background.sh"
 NVIM_THEME_SPEC = Path.home() / ".cache/theme/neovim-spec"
+QUICKSHELL_COLORS = Path.home() / ".cache/theme/colors.json"
 
 
 def find_theme_root() -> Path:
@@ -271,6 +272,7 @@ def apply(theme_id: str, image: Path | None = None):
     run(["systemctl", "--user", "reload", "waybar.service"])
     run(["systemctl", "--user", "reload", "swaync.service"])
 
+    write_json(QUICKSHELL_COLORS, {key: value for key, value in colors.items() if HEX.fullmatch(value)})
     gtk_css = render((root / "templates/gtk.css.tpl").read_text(), colors)
     for path in GTK_OUTPUTS:
         write_file(path, gtk_css)
