@@ -8,9 +8,14 @@ Singleton {
     id: root
     property var popups: []
     property bool panelOpen: false
+    property bool dnd: false
     readonly property var all: server.trackedNotifications.values
     readonly property int count: all.length
-    readonly property string status: count > 0 ? "notification" : "none"
+    readonly property string status: {
+        if (dnd)
+            return count > 0 ? "dnd-notification" : "dnd-none";
+        return count > 0 ? "notification" : "none";
+    }
 
     function hidePopup(notification) {
         root.popups = root.popups.filter(n => n !== notification);
@@ -25,6 +30,7 @@ Singleton {
     }
 
     function toggleDnd() {
+        root.dnd = !root.dnd;
     }
 
     IpcHandler {
@@ -40,7 +46,8 @@ Singleton {
         onNotification: notification => {
             notification.tracked = true;
             notification.closed.connect(() => root.hidePopup(notification));
-            root.popups = [...root.popups, notification];
+            if (!root.dnd)
+                root.popups = [...root.popups, notification];
         }
     }
 }
