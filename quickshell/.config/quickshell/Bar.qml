@@ -1,5 +1,7 @@
 import Quickshell
+import Quickshell.Hyprland
 import QtQuick
+import QtQuick.Layouts
 
 PanelWindow {
     anchors.bottom: true
@@ -7,6 +9,29 @@ PanelWindow {
     anchors.right: true
     implicitHeight: 32
     color: Theme.background
+
+    RowLayout {
+        anchors.left: parent.left
+        anchors.leftMargin: 12
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 12
+
+        Repeater {
+            model: 5
+            Text {
+                required property int index
+                property int number: index + 1
+                property bool focused: Hyprland.focusedWorkspace?.id === number
+                text: number
+                color: focused ? Theme.accent : Theme.comment
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${number} })`)
+                    cursorShape: Qt.PointingHandCursor
+                }
+            }
+        }
+    }
 
     SystemClock {
         id: clock
@@ -18,4 +43,5 @@ PanelWindow {
         color: Theme.foreground
         anchors.centerIn: parent
     }
+
 }
