@@ -4,18 +4,18 @@ import Quickshell.Io
 import QtQuick
 
 Singleton {
-    property color background: colors.background
-    property color foreground: colors.foreground
-    property color accent: colors.accent
-    property color gutter: colors.gutter
-    property color comment: colors.comment
-    property color red: colors.red
-    property color yellow: colors.yellow
-    property color orange: colors.orange
-    property color magenta: colors.magenta
-    property color teal: colors.teal
-    property color purple: colors.purple
-    property int barHeight: 29
+    readonly property color background: colors.background
+    readonly property color foreground: colors.foreground
+    readonly property color accent: colors.accent
+    readonly property color gutter: colors.gutter
+    readonly property color comment: colors.comment
+    readonly property color red: colors.red
+    readonly property color yellow: colors.yellow
+    readonly property color orange: colors.orange
+    readonly property color magenta: colors.magenta
+    readonly property color teal: colors.teal
+    readonly property color purple: colors.purple
+    readonly property int barHeight: 29
 
     FileView {
         path: Quickshell.env("HOME") + "/.cache/theme/colors.json"

@@ -16,8 +16,8 @@ BarBox {
             Rectangle {
                 id: box
                 required property int index
-                property int number: index + 1
-                property bool focused: Hyprland.focusedWorkspace?.id === number
+                readonly property int number: index + 1
+                readonly property bool focused: Hyprland.focusedWorkspace?.id === number
 
                 implicitWidth: label.implicitWidth + 16
                 implicitHeight: 23

@@ -5,7 +5,7 @@ import QtQuick
 BarModule {
     id: root
     textSize: 22
-    property var icons: ({
+    readonly property var icons: ({
             "none": "󰂜",
             "notification": "󱅫",
             "dnd-none": "󰪓",
