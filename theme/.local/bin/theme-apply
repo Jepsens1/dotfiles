@@ -29,10 +29,7 @@ REQUIRED_ROLES = (
     "purple",
     *(f"color{index}" for index in range(16)),
 )
-CSS_OUTPUT = (
-    Path.home() / ".config/walker/themes/custom/colors.css",
-    Path.home() / ".config/swaync/colors/colors.css",
-)
+CSS_OUTPUT = (Path.home() / ".config/walker/themes/custom/colors.css",)
 GTK_OUTPUTS = (
     Path.home() / ".config/gtk-3.0/colors.css",
     Path.home() / ".config/gtk-4.0/colors.css",
@@ -267,8 +264,6 @@ def apply(theme_id: str, image: Path | None = None):
     css = palette_css(colors)
     for path in CSS_OUTPUT:
         write_file(path, css)
-
-    run(["systemctl", "--user", "reload", "swaync.service"])
 
     write_json(
         QUICKSHELL_COLORS,

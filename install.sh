@@ -13,8 +13,7 @@ fi
 
 yay -S --needed - <packages.txt
 
-systemctl --user enable swaync.service \
-    app-com.mitchellh.ghostty.service \
+systemctl --user enable app-com.mitchellh.ghostty.service \
     hyprpolkitagent.service \
     hypridle.service \
     quickshell.service

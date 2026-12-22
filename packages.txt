@@ -43,7 +43,6 @@ slurp
 starship
 stow
 swappy
-swaync
 tmux
 tree-sitter-cli
 ttf-jetbrains-mono-nerd
