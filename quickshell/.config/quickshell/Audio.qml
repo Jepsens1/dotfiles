@@ -10,4 +10,17 @@ Singleton {
     PwObjectTracker {
         objects: [Pipewire.defaultAudioSink]
     }
+
+    function changeVolume(amount) {
+        const audio = Pipewire.defaultAudioSink?.audio;
+        if (!audio)
+            return;
+        audio.volume = Math.max(0, Math.min(1, audio.volume + amount));
+    }
+    function toggleMute() {
+        const audio = Pipewire.defaultAudioSink?.audio;
+        if (!audio)
+            return;
+        audio.muted = !audio.muted;
+    }
 }

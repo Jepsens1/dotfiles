@@ -7,7 +7,14 @@ Text {
 
     MouseArea {
         anchors.fill: parent
-        onClicked: Quickshell.execDetached(["pavucontrol"])
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton)
+                Audio.toggleMute();
+            else
+                Quickshell.execDetached(["pavucontrol"])
+        }
+        onWheel: wheel => Audio.changeVolume(wheel.angleDelta.y / 120 * 0.01)
     }
 }
