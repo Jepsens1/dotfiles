@@ -31,7 +31,7 @@ Arch/Hyprland dotfiles; each top-level directory is a GNU Stow package mirroring
 
 ## Reload, shell, and editors
 
-- The Quickshell entrypoint is `quickshell/.config/quickshell/shell.qml`; keep its `//@ pragma UseQApplication` line, which tray menus need. `services/` holds singletons with state (`Audio`, `Cpu`, `Media`, `Theme`, `Updates`), `bar/` the bar and its modules, and `popups/` small windows; import across folders with `qs.<folder>`. Bar modules build on `BarModule`, `BarBox`, and `BarText`.
+- The Quickshell entrypoint is `quickshell/.config/quickshell/shell.qml`; keep its `//@ pragma UseQApplication` line, which tray menus need. `services/` holds singletons with state (`Audio`, `Cpu`, `Media`, `Theme`, `Updates`, `Notifications`), `bar/` the bar and its modules, and `popups/` small windows; import across folders with `qs.<folder>`. Bar modules build on `BarModule`, `BarBox`, and `BarText`.
 - `services/Theme.qml` reads `~/.cache/theme/colors.json` from `theme-apply` and updates live; a new color needs both a `readonly property` and a `JsonAdapter` fallback there. Launch lasting programs from the bar with `uwsm app --`, or they close when `quickshell.service` restarts. Format QML with `/usr/lib/qt6/bin/qmlformat -i`; `.qmlls.ini` is generated and ignored.
 - `swaync/.config/swaync/config.json` is strict JSON.
 - Reloads: Hyprland `hyprctl reload`; Quickshell reloads on save (full restart: `systemctl --user restart quickshell.service`, bound to `SUPER + R`; errors: `qs log`); SwayNC `systemctl --user reload swaync.service`; Ghostty `systemctl --user reload app-com.mitchellh.ghostty.service`; btop `pkill -USR2 btop`.
