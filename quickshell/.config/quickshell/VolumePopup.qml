@@ -1,11 +1,8 @@
 import Quickshell
-import Quickshell.Services.Pipewire
 import QtQuick
 
 PanelWindow {
     id: root
-    property bool muted: Pipewire.defaultAudioSink?.audio?.muted ?? false
-    property real volume: Pipewire.defaultAudioSink?.audio?.volume ?? 0
     visible: false
     implicitWidth: 320
     implicitHeight: 64
@@ -27,7 +24,7 @@ PanelWindow {
         hideTimer.restart();
     }
     Connections {
-        target: Pipewire.defaultAudioSink?.audio ?? null
+        target: Audio
 
         function onVolumeChanged() {
             root.showPopup();
@@ -36,15 +33,12 @@ PanelWindow {
             root.showPopup();
         }
     }
-    PwObjectTracker {
-        objects: [Pipewire.defaultAudioSink]
-    }
     Rectangle {
         color: Theme.background
         anchors.fill: parent
         radius: 5
         Text {
-            text: root.muted ? "Muted" : Math.round(root.volume * 100) + "%"
+            text: Audio.muted ? "Muted" : Math.round(Audio.volume * 100) + "%"
             color: Theme.foreground
             anchors.left: parent.left
             anchors.leftMargin: 16
@@ -63,8 +57,8 @@ PanelWindow {
             Rectangle {
                 height: parent.height
                 radius: 4
-                color: root.muted ? Theme.comment : Theme.accent
-                width: parent.width * root.volume
+                color: Audio.muted ? Theme.comment : Theme.accent
+                width: parent.width * Audio.volume
                 Behavior on width {
                     NumberAnimation {
                         duration: 150
