@@ -8,6 +8,29 @@ import qs.bar
 
 PanelWindow {
     id: root
+    property int selected: 0
+    readonly property var entries: [
+        {
+            icon: "󰌾",
+            text: "Lock",
+            command: ["hyprlock"]
+        },
+        {
+            icon: "󰍃",
+            text: "Logout",
+            command: ["uwsm", "stop"]
+        },
+        {
+            icon: "󰜉",
+            text: "Reboot",
+            command: ["systemctl", "reboot"]
+        },
+        {
+            icon: "󰐥",
+            text: "Shutdown",
+            command: ["systemctl", "poweroff"]
+        }
+    ]
 
     function toggle() {
         root.visible = !root.visible;
@@ -39,8 +62,8 @@ PanelWindow {
 
     Rectangle {
         anchors.centerIn: parent
-        width: 400
-        height: 130
+        width: row.width + 32
+        height: row.height + 32
         radius: 12
         color: Theme.background
         border.width: 1
@@ -48,9 +71,43 @@ PanelWindow {
         focus: true
         Keys.onEscapePressed: root.toggle()
 
-        BarText {
+        Row {
+            id: row
             anchors.centerIn: parent
-            text: "Power menu"
+            spacing: 12
+
+            Repeater {
+                model: root.entries
+
+                Rectangle {
+                    id: button
+                    required property var modelData
+                    required property int index
+                    readonly property bool active: index === root.selected
+
+                    width: 110
+                    height: 100
+                    radius: 12
+                    color: active ? Theme.accent : "transparent"
+
+                    Column {
+                        anchors.centerIn: parent
+                        spacing: 6
+
+                        BarText {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: button.modelData.icon
+                            font.pixelSize: 36
+                            color: button.active ? Theme.background : Theme.foreground
+                        }
+                        BarText {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: button.modelData.text
+                            color: button.active ? Theme.background : Theme.foreground
+                        }
+                    }
+                }
+            }
         }
     }
 }
