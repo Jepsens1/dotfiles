@@ -3,12 +3,12 @@ import QtQuick
 import QtQuick.Layouts
 
 PanelWindow {
-    anchors.bottom: true
+    anchors.top: true
     anchors.left: true
     anchors.right: true
     implicitHeight: 29
     color: "transparent"
-    margins.bottom: 7
+    margins.top: 7
 
     RowLayout {
         anchors.left: parent.left
