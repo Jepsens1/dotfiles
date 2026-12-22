@@ -4,6 +4,9 @@ import QtQuick.Layouts
 import qs.services
 
 PanelWindow {
+    id: root
+    required property ShellScreen modelData
+    screen: modelData
     anchors.top: true
     anchors.left: true
     anchors.right: true
@@ -17,7 +20,9 @@ PanelWindow {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 16
         BarLauncher {}
-        BarWorkspaces {}
+        BarWorkspaces {
+            screenName: root.modelData?.name ?? ""
+        }
     }
 
     RowLayout {

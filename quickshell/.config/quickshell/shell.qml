@@ -5,5 +5,9 @@ import qs.bar
 
 ShellRoot {
     VolumePopup {}
-    Bar {}
+    Variants {
+        model: Quickshell.screens
+
+        Bar {}
+    }
 }

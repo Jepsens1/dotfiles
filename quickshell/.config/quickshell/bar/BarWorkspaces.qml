@@ -4,7 +4,16 @@ import QtQuick.Layouts
 import qs.services
 
 BarBox {
+    id: root
     implicitWidth: row.implicitWidth + 6
+    property string screenName: ""
+    function workspacesFor(name) {
+        if (name === "DP-2")
+            return [6, 7];
+        if (name.startsWith("HEADLESS"))
+            return [8, 9];
+        return [1, 2, 3, 4, 5];
+    }
 
     RowLayout {
         id: row
@@ -12,12 +21,12 @@ BarBox {
         spacing: 7
 
         Repeater {
-            model: 5
+            model: root.workspacesFor(root.screenName)
 
             Rectangle {
                 id: box
-                required property int index
-                readonly property int number: index + 1
+                required property int modelData
+                readonly property int number: modelData
                 readonly property bool focused: Hyprland.focusedWorkspace?.id === number
 
                 implicitWidth: label.implicitWidth + 16
