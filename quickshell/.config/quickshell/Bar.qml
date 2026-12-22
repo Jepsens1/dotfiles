@@ -38,6 +38,12 @@ PanelWindow {
         precision: SystemClock.Minutes
     }
 
+    BarVolume {
+    anchors.right: parent.right
+    anchors.rightMargin: 12
+    anchors.verticalCenter: parent.verticalCenter
+}
+
     Text {
         text: Qt.formatDateTime(clock.date, "ddd, d. MMMM, HH:mm")
         color: Theme.foreground
