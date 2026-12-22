@@ -6,6 +6,7 @@ import qs.bar
 Rectangle {
     id: root
     required property Notification modelData
+    property bool inPanel: false
     property bool closing: false
     property bool dismissed: false
     property NotificationAction action: null
@@ -26,6 +27,10 @@ Rectangle {
     }
 
     function run(chosen) {
+        if (inPanel) {
+            chosen.invoke();
+            return;
+        }
         action = chosen;
         close(false);
     }
@@ -39,7 +44,7 @@ Rectangle {
 
     transform: Translate {
         id: slide
-        x: 372
+        x: root.inPanel ? 0 : 372
 
         Behavior on x {
             NumberAnimation {
@@ -55,7 +60,7 @@ Rectangle {
     }
     Timer {
         interval: 5000
-        running: true
+        running: !root.inPanel
         onTriggered: root.close(false)
     }
 

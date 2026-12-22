@@ -9,24 +9,48 @@ PanelWindow {
     visible: Notifications.panelOpen
     screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? null
     anchors.top: true
+    anchors.bottom: true
     margins.top: 12
     exclusiveZone: 0
     color: "transparent"
-    implicitWidth: 400
-    implicitHeight: 200
+    implicitWidth: 392
+    mask: Region {
+        item: box
+    }
 
     Rectangle {
-        anchors.fill: parent
+        id: box
+        width: parent.width
+        height: title.height + list.height + 44
         radius: 12
         color: Theme.background
         border.width: 1
         border.color: Theme.accent
 
         BarText {
+            id: title
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.margins: 16
             text: "Notifications"
+        }
+        Column {
+            id: list
+            anchors.top: title.bottom
+            anchors.left: parent.left
+            anchors.topMargin: 12
+            anchors.leftMargin: 16
+            spacing: 8
+
+            Repeater {
+                model: ScriptModel {
+                    values: [...Notifications.all].reverse()
+                }
+
+                NotificationCard {
+                    inPanel: true
+                }
+            }
         }
     }
 }

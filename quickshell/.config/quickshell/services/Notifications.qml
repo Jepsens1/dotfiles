@@ -7,7 +7,8 @@ Singleton {
     id: root
     property var popups: []
     property bool panelOpen: false
-    readonly property int count: server.trackedNotifications.values.length
+    readonly property var all: server.trackedNotifications.values
+    readonly property int count: all.length
     readonly property string status: count > 0 ? "notification" : "none"
 
     function hidePopup(notification) {
