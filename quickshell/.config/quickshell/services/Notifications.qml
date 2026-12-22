@@ -20,6 +20,15 @@ Singleton {
         onNotification: notification => {
             notification.tracked = true;
             root.latest = notification;
+            hideNotification.restart();
+        }
+    }
+
+    Timer {
+        id: hideNotification
+        interval: 5000 // milliseconds
+        onTriggered: {
+            root.latest = null;
         }
     }
 }
