@@ -5,10 +5,13 @@ import QtQuick
 
 Singleton {
     id: root
-    property Notification latest: null
+    property var popups: []
     readonly property int count: server.trackedNotifications.values.length
     readonly property string status: count > 0 ? "notification" : "none"
 
+    function hidePopup(notification) {
+        root.popups = root.popups.filter(n => n !== notification);
+    }
     function togglePanel() {
     }
 
@@ -19,16 +22,8 @@ Singleton {
         id: server
         onNotification: notification => {
             notification.tracked = true;
-            root.latest = notification;
-            hideNotification.restart();
-        }
-    }
-
-    Timer {
-        id: hideNotification
-        interval: 5000 // milliseconds
-        onTriggered: {
-            root.latest = null;
+            notification.closed.connect(() => root.hidePopup(notification));
+            root.popups = [...root.popups, notification];
         }
     }
 }
