@@ -38,12 +38,6 @@ PanelWindow {
         precision: SystemClock.Minutes
     }
 
-    BarVolume {
-    anchors.right: parent.right
-    anchors.rightMargin: 12
-    anchors.verticalCenter: parent.verticalCenter
-    }
-
     Text {
         id: clockText
         text: Qt.formatDateTime(clock.date, "ddd, d. MMMM, HH:mm")
@@ -55,6 +49,15 @@ PanelWindow {
         anchors.left: clockText.right
         anchors.leftMargin: 16
         anchors.verticalCenter: parent.verticalCenter
+    }
+    RowLayout {
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 16
+
+        BarVolume {}
+        BarNetwork {}
     }
 
 
