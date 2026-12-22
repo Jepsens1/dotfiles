@@ -33,7 +33,13 @@ PanelWindow {
     ]
 
     function toggle() {
+        root.selected = 0;
         root.visible = !root.visible;
+    }
+
+    function run(index) {
+        root.visible = false;
+        console.log(root.entries[index].command);
     }
 
     visible: false
@@ -70,6 +76,9 @@ PanelWindow {
         border.color: Theme.accent
         focus: true
         Keys.onEscapePressed: root.toggle()
+        Keys.onLeftPressed: root.selected = Math.max(root.selected - 1, 0)
+        Keys.onRightPressed: root.selected = Math.min(root.selected + 1, 3)
+        Keys.onReturnPressed: root.run(root.selected)
 
         Row {
             id: row
@@ -105,6 +114,13 @@ PanelWindow {
                             text: button.modelData.text
                             color: button.active ? Theme.background : Theme.foreground
                         }
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onEntered: root.selected = button.index
+                        onClicked: root.run(button.index)
                     }
                 }
             }
