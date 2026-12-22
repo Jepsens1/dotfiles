@@ -12,7 +12,7 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 
--- Restart Waybar's user service and reload SwayNC
+-- Restart Quickshell
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("systemctl --user restart quickshell.service"))
 
 -- Screenshots
