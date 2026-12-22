@@ -17,7 +17,7 @@ systemctl --user enable swaync.service \
     app-com.mitchellh.ghostty.service \
     hyprpolkitagent.service \
     hypridle.service \
-    waybar.service
+    quickshell.service
 
 elephant service enable
 

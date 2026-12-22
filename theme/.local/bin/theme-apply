@@ -30,7 +30,6 @@ REQUIRED_ROLES = (
     *(f"color{index}" for index in range(16)),
 )
 CSS_OUTPUT = (
-    Path.home() / ".config/waybar/colors/custom.css",
     Path.home() / ".config/walker/themes/custom/colors.css",
     Path.home() / ".config/swaync/colors/colors.css",
 )
@@ -269,10 +268,12 @@ def apply(theme_id: str, image: Path | None = None):
     for path in CSS_OUTPUT:
         write_file(path, css)
 
-    run(["systemctl", "--user", "reload", "waybar.service"])
     run(["systemctl", "--user", "reload", "swaync.service"])
 
-    write_json(QUICKSHELL_COLORS, {key: value for key, value in colors.items() if HEX.fullmatch(value)})
+    write_json(
+        QUICKSHELL_COLORS,
+        {key: value for key, value in colors.items() if HEX.fullmatch(value)},
+    )
     gtk_css = render((root / "templates/gtk.css.tpl").read_text(), colors)
     for path in GTK_OUTPUTS:
         write_file(path, gtk_css)

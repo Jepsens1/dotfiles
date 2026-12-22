@@ -51,7 +51,7 @@ udiskie
 ufw
 uwsm
 vim
-waybar
+quickshell
 wget
 wireplumber
 xdg-desktop-portal-hyprland
