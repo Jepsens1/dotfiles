@@ -19,6 +19,10 @@ return {
             sh = { "shfmt" },
             bash = { "shfmt" },
             go = { "gofmt" },
+            qml = { "qmlformat" },
+        },
+        formatters = {
+            qmlformat = { command = "/usr/lib/qt6/bin/qmlformat" },
         },
         format_on_save = {
             lsp_format = "fallback",
