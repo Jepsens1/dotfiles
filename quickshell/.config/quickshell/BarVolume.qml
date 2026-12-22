@@ -1,9 +1,8 @@
 import Quickshell
 import QtQuick
 
-Text {
+BarText {
     text: Audio.muted ? "Muted" : Math.round(Audio.volume * 100) + "%"
-    color: Theme.foreground
 
     MouseArea {
         anchors.fill: parent
@@ -13,7 +12,7 @@ Text {
             if (mouse.button === Qt.RightButton)
                 Audio.toggleMute();
             else
-                Quickshell.execDetached(["pavucontrol"])
+                Quickshell.execDetached(["pavucontrol"]);
         }
         onWheel: wheel => Audio.changeVolume(wheel.angleDelta.y / 120 * 0.01)
     }

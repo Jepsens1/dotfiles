@@ -1,6 +1,6 @@
 import QtQuick
 
-Text {
+BarText {
     visible: Media.player !== null
     text: (Media.player?.trackArtist ?? "") + " - " + (Media.player?.trackTitle ?? "")
     color: Media.player?.isPlaying ? Theme.foreground : Theme.comment
@@ -13,5 +13,4 @@ Text {
         cursorShape: Qt.PointingHandCursor
         onClicked: Media.player.togglePlaying()
     }
-
 }

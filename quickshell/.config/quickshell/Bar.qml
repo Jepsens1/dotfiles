@@ -18,7 +18,7 @@ PanelWindow {
 
         Repeater {
             model: 5
-            Text {
+            BarText {
                 required property int index
                 property int number: index + 1
                 property bool focused: Hyprland.focusedWorkspace?.id === number
@@ -38,10 +38,9 @@ PanelWindow {
         precision: SystemClock.Minutes
     }
 
-    Text {
+    BarText {
         id: clockText
         text: Qt.formatDateTime(clock.date, "ddd, d. MMMM, HH:mm")
-        color: Theme.foreground
         anchors.centerIn: parent
     }
 
@@ -56,9 +55,8 @@ PanelWindow {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 16
 
+        BarCpu {}
         BarVolume {}
         BarNetwork {}
     }
-
-
 }

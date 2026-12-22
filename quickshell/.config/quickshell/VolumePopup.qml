@@ -37,9 +37,8 @@ PanelWindow {
         color: Theme.background
         anchors.fill: parent
         radius: 5
-        Text {
+        BarText {
             text: Audio.muted ? "Muted" : Math.round(Audio.volume * 100) + "%"
-            color: Theme.foreground
             anchors.left: parent.left
             anchors.leftMargin: 16
             anchors.verticalCenter: parent.verticalCenter
