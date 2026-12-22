@@ -4,11 +4,8 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 
-Rectangle {
+BarBox {
     implicitWidth: row.implicitWidth + 22
-    implicitHeight: 29
-    radius: height / 2
-    color: Theme.background
     visible: SystemTray.items.values.length > 0
 
     RowLayout {

@@ -2,11 +2,8 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 
-Rectangle {
+BarBox {
     implicitWidth: row.implicitWidth + 6
-    implicitHeight: 29
-    radius: height / 2
-    color: Theme.background
 
     RowLayout {
         id: row

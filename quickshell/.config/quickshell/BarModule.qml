@@ -1,6 +1,6 @@
 import QtQuick
 
-Rectangle {
+BarBox {
     id: root
     property alias text: label.text
     property alias textSize: label.font.pixelSize
@@ -11,8 +11,6 @@ Rectangle {
     signal scrolled(var wheel)
 
     implicitWidth: label.width + 22
-    implicitHeight: 29
-    radius: height / 2
     color: area.containsMouse ? root.moduleColor : Theme.background
 
     Behavior on color {

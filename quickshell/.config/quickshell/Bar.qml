@@ -6,7 +6,7 @@ PanelWindow {
     anchors.top: true
     anchors.left: true
     anchors.right: true
-    implicitHeight: 29
+    implicitHeight: Theme.barHeight
     color: "transparent"
     margins.top: 7
 
