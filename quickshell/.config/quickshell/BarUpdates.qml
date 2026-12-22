@@ -9,6 +9,6 @@ BarModule {
         if (mouse.button === Qt.RightButton)
             Updates.refresh();
         else
-            Quickshell.execDetached(["ghostty", "-e", "yay", "-Syu"]);
+            Quickshell.execDetached(["uwsm", "app", "--", "ghostty", "-e", "yay", "-Syu"]);
     }
 }
