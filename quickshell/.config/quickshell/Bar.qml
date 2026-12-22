@@ -42,5 +42,6 @@ PanelWindow {
         BarCpu {}
         BarVolume {}
         BarNetwork {}
+        BarTray {}
     }
 }
