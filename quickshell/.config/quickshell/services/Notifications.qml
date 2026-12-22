@@ -6,6 +6,7 @@ import QtQuick
 Singleton {
     id: root
     property var popups: []
+    property bool panelOpen: false
     readonly property int count: server.trackedNotifications.values.length
     readonly property string status: count > 0 ? "notification" : "none"
 
@@ -13,6 +14,7 @@ Singleton {
         root.popups = root.popups.filter(n => n !== notification);
     }
     function togglePanel() {
+        root.panelOpen = !root.panelOpen;
     }
 
     function toggleDnd() {

@@ -6,6 +6,7 @@ import qs.bar
 ShellRoot {
     VolumePopup {}
     NotificationPopup {}
+    NotificationPanel {}
     Variants {
         model: Quickshell.screens
 
