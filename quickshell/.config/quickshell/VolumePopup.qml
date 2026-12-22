@@ -8,6 +8,7 @@ PanelWindow {
     implicitHeight: 64
     exclusiveZone: 0
     color: "transparent"
+    mask: Region {}
     anchors.bottom: true
     margins.bottom: 80
 
@@ -57,7 +58,7 @@ PanelWindow {
                 height: parent.height
                 radius: 4
                 color: Audio.muted ? Theme.comment : Theme.accent
-                width: parent.width * Audio.volume
+                width: parent.width * Math.min(1, Audio.volume)
                 Behavior on width {
                     NumberAnimation {
                         duration: 150

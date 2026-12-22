@@ -28,6 +28,7 @@ PanelWindow {
         BarModule {
             text: Qt.formatDateTime(clock.date, "ddd, d. MMMM HH:mm")
             moduleColor: Theme.accent
+            clickable: false
         }
 
         BarMedia {}

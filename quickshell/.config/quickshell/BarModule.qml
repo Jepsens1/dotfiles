@@ -6,6 +6,7 @@ Rectangle {
     property alias textSize: label.font.pixelSize
     property color moduleColor: Theme.foreground
     property real maxTextWidth: 1000
+    property bool clickable: true
     signal clicked(var mouse)
     signal scrolled(var wheel)
 
@@ -32,7 +33,7 @@ Rectangle {
         id: area
         anchors.fill: parent
         hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
+        cursorShape: root.clickable ? Qt.PointingHandCursor : Qt.ArrowCursor
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: mouse => root.clicked(mouse)
         onWheel: wheel => root.scrolled(wheel)

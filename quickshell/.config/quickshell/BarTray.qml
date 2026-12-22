@@ -9,6 +9,7 @@ Rectangle {
     implicitHeight: 29
     radius: height / 2
     color: Theme.background
+    visible: SystemTray.items.values.length > 0
 
     RowLayout {
         id: row
