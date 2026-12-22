@@ -19,28 +19,23 @@ PanelWindow {
         BarWorkspaces {}
     }
 
+    RowLayout {
+        anchors.centerIn: parent
+        spacing: 9
+
+        BarNotifications {}
+
+        BarModule {
+            text: Qt.formatDateTime(clock.date, "ddd, d. MMMM HH:mm")
+            moduleColor: Theme.accent
+        }
+
+        BarMedia {}
+    }
+
     SystemClock {
         id: clock
         precision: SystemClock.Minutes
-    }
-
-    BarModule {
-        id: clockText
-        text: Qt.formatDateTime(clock.date, "ddd, d. MMMM, HH:mm")
-        moduleColor: Theme.accent
-        anchors.centerIn: parent
-    }
-
-    BarMedia {
-        anchors.left: clockText.right
-        anchors.leftMargin: 9
-        anchors.verticalCenter: parent.verticalCenter
-    }
-
-    BarNotifications {
-        anchors.right: clockText.left
-        anchors.rightMargin: 9
-        anchors.verticalCenter: parent.verticalCenter
     }
 
     RowLayout {
