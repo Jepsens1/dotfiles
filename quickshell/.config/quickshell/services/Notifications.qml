@@ -1,25 +1,25 @@
 pragma Singleton
 import Quickshell
-import Quickshell.Io
+import Quickshell.Services.Notifications
 import QtQuick
 
 Singleton {
     id: root
-    property string status: "none"
+    property Notification latest: null
+    readonly property int count: server.trackedNotifications.values.length
+    readonly property string status: count > 0 ? "notification" : "none"
 
     function togglePanel() {
-        Quickshell.execDetached(["swaync-client", "-t", "-sw"]);
     }
 
     function toggleDnd() {
-        Quickshell.execDetached(["swaync-client", "-d", "-sw"]);
     }
 
-    Process {
-        running: true
-        command: ["swaync-client", "-swb"]
-        stdout: SplitParser {
-            onRead: line => root.status = JSON.parse(line).alt
+    NotificationServer {
+        id: server
+        onNotification: notification => {
+            notification.tracked = true;
+            root.latest = notification;
         }
     }
 }
