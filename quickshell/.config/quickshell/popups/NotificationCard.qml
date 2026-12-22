@@ -66,7 +66,13 @@ Rectangle {
 
     MouseArea {
         anchors.fill: parent
-        onClicked: root.close(true)
+        onClicked: {
+            const main = root.modelData?.actions.find(a => a.identifier === "default");
+            if (main)
+                root.run(main);
+            else
+                root.close(true);
+        }
     }
 
     Column {
@@ -98,7 +104,7 @@ Rectangle {
 
             Repeater {
                 id: buttons
-                model: root.modelData?.actions ?? []
+                model: root.modelData?.actions.filter(a => a.identifier !== "default") ?? []
 
                 Rectangle {
                     id: button
