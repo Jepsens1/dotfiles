@@ -10,15 +10,15 @@ PanelWindow {
     anchors.top: true
     anchors.left: true
     anchors.right: true
-    implicitHeight: Theme.barHeight
+    implicitHeight: Style.barHeight
     color: "transparent"
-    margins.top: 7
+    margins.top: Style.barMargin
 
     RowLayout {
         anchors.left: parent.left
-        anchors.leftMargin: 12
+        anchors.leftMargin: Style.spaceMedium
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 16
+        spacing: Style.spaceLarge
         BarLauncher {}
         BarWorkspaces {
             screenName: root.modelData?.name ?? ""
@@ -27,7 +27,7 @@ PanelWindow {
 
     RowLayout {
         anchors.centerIn: parent
-        spacing: 9
+        spacing: Style.barSpacing
 
         BarNotifications {}
 
@@ -47,9 +47,9 @@ PanelWindow {
 
     RowLayout {
         anchors.right: parent.right
-        anchors.rightMargin: 12
+        anchors.rightMargin: Style.spaceMedium
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 9
+        spacing: Style.barSpacing
 
         BarUpdates {}
         BarCpu {}

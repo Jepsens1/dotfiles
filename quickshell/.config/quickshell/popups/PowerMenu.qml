@@ -68,11 +68,11 @@ PanelWindow {
 
     Rectangle {
         anchors.centerIn: parent
-        width: row.width + 32
-        height: row.height + 32
-        radius: 12
+        width: row.width + 2 * Style.spaceLarge
+        height: row.height + 2 * Style.spaceLarge
+        radius: Style.radius
         color: Theme.background
-        border.width: 1
+        border.width: Style.border
         border.color: Theme.accent
         focus: true
         Keys.onEscapePressed: root.toggle()
@@ -83,7 +83,7 @@ PanelWindow {
         Row {
             id: row
             anchors.centerIn: parent
-            spacing: 12
+            spacing: Style.spaceMedium
 
             Repeater {
                 model: root.entries
@@ -96,17 +96,18 @@ PanelWindow {
 
                     width: 110
                     height: 100
-                    radius: 12
+                    radius: Style.radius
                     color: active ? Theme.accent : "transparent"
 
                     Column {
                         anchors.centerIn: parent
-                        spacing: 6
+                        spacing: Style.spaceSmall
 
                         BarText {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: button.modelData.icon
-                            font.pixelSize: 36
+                            font.family: Style.iconFont
+                            font.pixelSize: Style.iconLarge
                             color: button.active ? Theme.background : Theme.foreground
                         }
                         BarText {

@@ -8,23 +8,23 @@ PanelWindow {
     anchors.top: true
     anchors.right: true
     anchors.bottom: true
-    margins.top: 12
+    margins.top: Style.spaceMedium
     margins.right: 0
     exclusiveZone: 0
     color: "transparent"
-    implicitWidth: 372
+    implicitWidth: Style.cardWidth + Style.spaceMedium
     mask: Region {
         item: list
     }
 
     Column {
         id: list
-        spacing: 8
+        spacing: Style.spaceSmall
 
         move: Transition {
             NumberAnimation {
                 property: "y"
-                duration: 250
+                duration: Style.animation
                 easing.type: Easing.OutCubic
             }
         }

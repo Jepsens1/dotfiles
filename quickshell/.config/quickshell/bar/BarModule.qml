@@ -5,18 +5,19 @@ BarBox {
     id: root
     property alias text: label.text
     property alias textSize: label.font.pixelSize
+    property alias textFont: label.font.family
     property color moduleColor: Theme.foreground
     property real maxTextWidth: 1000
     property bool clickable: true
     signal clicked(var mouse)
     signal scrolled(var wheel)
 
-    implicitWidth: label.width + 22
+    implicitWidth: label.width + 2 * Style.barPadding
     color: area.containsMouse ? root.moduleColor : Theme.background
 
     Behavior on color {
         ColorAnimation {
-            duration: 300
+            duration: Style.animation
         }
     }
 

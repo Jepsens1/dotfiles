@@ -15,7 +15,6 @@ Singleton {
     readonly property color magenta: colors.magenta
     readonly property color teal: colors.teal
     readonly property color purple: colors.purple
-    readonly property int barHeight: 29
 
     FileView {
         path: Quickshell.env("HOME") + "/.cache/theme/colors.json"

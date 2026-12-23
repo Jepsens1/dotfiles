@@ -11,6 +11,8 @@ PanelWindow {
     id: root
     property int theme: 0
     property int wallpaper: 0
+    readonly property int columns: 3
+    readonly property int previewWidth: 272
     readonly property string home: Quickshell.env("HOME")
 
     function toggle() {
@@ -61,11 +63,11 @@ PanelWindow {
 
     Rectangle {
         anchors.centerIn: parent
-        width: 872
-        height: column.height + 32
-        radius: 12
+        width: root.columns * root.previewWidth + (root.columns - 1) * Style.spaceMedium + 2 * Style.spaceLarge
+        height: column.height + 2 * Style.spaceLarge
+        radius: Style.radius
         color: Theme.background
-        border.width: 1
+        border.width: Style.border
         border.color: Theme.accent
         focus: true
         Keys.onEscapePressed: root.toggle()
@@ -77,11 +79,11 @@ PanelWindow {
         Column {
             id: column
             anchors.centerIn: parent
-            spacing: 16
+            spacing: Style.spaceLarge
 
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 12
+                spacing: Style.spaceMedium
 
                 Repeater {
                     model: Themes.list
@@ -92,7 +94,7 @@ PanelWindow {
                         required property int index
                         readonly property bool active: index === root.theme
 
-                        width: label.width + 32
+                        width: label.width + 2 * Style.spaceLarge
                         height: 36
                         radius: height / 2
                         color: active ? Theme.accent : "transparent"
@@ -114,8 +116,8 @@ PanelWindow {
             }
 
             Grid {
-                columns: 3
-                spacing: 12
+                columns: root.columns
+                spacing: Style.spaceMedium
 
                 Repeater {
                     model: files
@@ -125,8 +127,8 @@ PanelWindow {
                         required property url fileUrl
                         required property int index
 
-                        width: 272
-                        height: 153
+                        width: root.previewWidth
+                        height: width * 9 / 16
                         color: Theme.gutter
                         border.width: index === root.wallpaper ? 3 : 0
                         border.color: Theme.accent
@@ -135,7 +137,7 @@ PanelWindow {
                             anchors.fill: parent
                             anchors.margins: 3
                             source: card.fileUrl
-                            sourceSize.width: 544
+                            sourceSize.width: 2 * root.previewWidth
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                         }

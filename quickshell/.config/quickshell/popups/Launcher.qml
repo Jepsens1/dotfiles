@@ -59,9 +59,9 @@ PanelWindow {
         anchors.centerIn: parent
         width: 520
         height: 480
-        radius: 12
+        radius: Style.radius
         color: Theme.background
-        border.width: 1
+        border.width: Style.border
         border.color: Theme.accent
 
         TextInput {
@@ -69,10 +69,10 @@ PanelWindow {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.margins: 20
+            anchors.margins: Style.spaceLarge
             color: Theme.foreground
-            font.family: "Inter"
-            font.pixelSize: 20
+            font.family: Style.font
+            font.pixelSize: Style.textLarge
             focus: true
             Keys.onEscapePressed: root.toggle()
             onTextChanged: list.currentIndex = 0
@@ -82,7 +82,7 @@ PanelWindow {
 
             BarText {
                 text: "Search"
-                font.pixelSize: 20
+                font.pixelSize: Style.textLarge
                 color: Theme.comment
                 visible: search.text === ""
             }
@@ -93,7 +93,7 @@ PanelWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            anchors.margins: 12
+            anchors.margins: Style.spaceMedium
             clip: true
             model: ScriptModel {
                 values: root.results
@@ -105,13 +105,13 @@ PanelWindow {
 
                 width: list.width
                 height: 44
-                radius: 8
+                radius: Style.radius
                 color: ListView.isCurrentItem ? Theme.gutter : "transparent"
 
                 IconImage {
                     id: icon
                     anchors.left: parent.left
-                    anchors.leftMargin: 10
+                    anchors.leftMargin: Style.spaceMedium
                     anchors.verticalCenter: parent.verticalCenter
                     implicitSize: 26
                     source: Quickshell.iconPath(row.modelData.icon, true)
@@ -119,7 +119,7 @@ PanelWindow {
 
                 BarText {
                     anchors.left: icon.right
-                    anchors.leftMargin: 12
+                    anchors.leftMargin: Style.spaceMedium
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.name
                 }

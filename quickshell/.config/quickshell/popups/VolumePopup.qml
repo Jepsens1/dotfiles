@@ -39,31 +39,30 @@ PanelWindow {
     Rectangle {
         color: Theme.background
         anchors.fill: parent
-        radius: 5
+        radius: Style.radius
         BarText {
             text: Audio.muted ? "Muted" : Math.round(Audio.volume * 100) + "%"
             anchors.left: parent.left
-            anchors.leftMargin: 16
+            anchors.leftMargin: Style.spaceLarge
             anchors.verticalCenter: parent.verticalCenter
-            font.pixelSize: 17
         }
         Rectangle {
             id: track
             width: 210
             height: 8
-            radius: 4
+            radius: height / 2
             color: Theme.gutter
             anchors.right: parent.right
-            anchors.rightMargin: 16
+            anchors.rightMargin: Style.spaceLarge
             anchors.verticalCenter: parent.verticalCenter
             Rectangle {
                 height: parent.height
-                radius: 4
+                radius: height / 2
                 color: Audio.muted ? Theme.comment : Theme.accent
                 width: parent.width * Math.min(1, Audio.volume)
                 Behavior on width {
                     NumberAnimation {
-                        duration: 150
+                        duration: Style.animation
                     }
                 }
             }

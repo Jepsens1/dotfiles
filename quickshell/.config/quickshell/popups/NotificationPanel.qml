@@ -13,7 +13,7 @@ PanelWindow {
     anchors.bottom: true
     anchors.left: true
     anchors.right: true
-    margins.top: 12
+    margins.top: Style.spaceMedium
     exclusiveZone: 0
     color: "transparent"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
@@ -26,13 +26,13 @@ PanelWindow {
     Rectangle {
         id: box
         anchors.horizontalCenter: parent.horizontalCenter
-        width: 392
-        height: title.height + scroll.height + 44
-        radius: 12
+        width: Style.cardWidth + 2 * Style.spaceLarge
+        height: title.height + scroll.height + 2 * Style.spaceLarge + Style.spaceMedium
+        radius: Style.radius
         color: Theme.background
         focus: true
         Keys.onEscapePressed: Notifications.togglePanel()
-        border.width: 1
+        border.width: Style.border
         border.color: Theme.accent
 
         MouseArea {
@@ -43,14 +43,14 @@ PanelWindow {
             id: title
             anchors.top: parent.top
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: Style.spaceLarge
             text: Notifications.count > 0 ? "Notifications" : "Empty"
         }
 
         BarText {
             anchors.top: parent.top
             anchors.right: parent.right
-            anchors.margins: 16
+            anchors.margins: Style.spaceLarge
             text: "Clear all"
             color: Theme.accent
             visible: Notifications.count > 0
@@ -65,16 +65,16 @@ PanelWindow {
             anchors.top: title.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.topMargin: 12
-            anchors.leftMargin: 16
-            anchors.rightMargin: 16
+            anchors.topMargin: Style.spaceMedium
+            anchors.leftMargin: Style.spaceLarge
+            anchors.rightMargin: Style.spaceLarge
             height: Math.min(list.height, 600)
             contentHeight: list.height
             clip: true
 
             Column {
                 id: list
-                spacing: 8
+                spacing: Style.spaceSmall
 
                 Repeater {
                     model: ScriptModel {

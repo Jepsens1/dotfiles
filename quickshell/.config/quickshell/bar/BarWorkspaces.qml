@@ -29,7 +29,7 @@ BarBox {
                 readonly property int number: modelData
                 readonly property bool focused: Hyprland.focusedWorkspace?.id === number
 
-                implicitWidth: label.implicitWidth + 16
+                implicitWidth: label.implicitWidth + 2 * Style.spaceSmall
                 implicitHeight: 23
                 radius: height / 2
                 color: box.focused ? Theme.accent : "transparent"

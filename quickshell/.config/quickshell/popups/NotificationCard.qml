@@ -6,15 +6,16 @@ import qs.bar
 Rectangle {
     id: root
     required property Notification modelData
+    readonly property int hiddenX: Style.cardWidth + Style.spaceMedium
     property bool inPanel: false
     property bool closing: false
     property bool dismissed: false
     property NotificationAction action: null
-    implicitWidth: 360
-    implicitHeight: content.implicitHeight + 24
-    radius: 12
+    implicitWidth: Style.cardWidth
+    implicitHeight: content.implicitHeight + 2 * Style.spaceMedium
+    radius: Style.radius
     color: Theme.background
-    border.width: 1
+    border.width: Style.border
     border.color: Theme.accent
     Component.onCompleted: slide.x = 0
 
@@ -23,7 +24,7 @@ Rectangle {
             return;
         dismissed = dismiss;
         closing = true;
-        slide.x = 372;
+        slide.x = hiddenX;
     }
 
     function run(chosen) {
@@ -44,22 +45,22 @@ Rectangle {
 
     transform: Translate {
         id: slide
-        x: root.inPanel ? 0 : 372
+        x: root.inPanel ? 0 : root.hiddenX
 
         Behavior on x {
             NumberAnimation {
-                duration: 250
+                duration: Style.animation
                 easing.type: Easing.OutCubic
             }
         }
 
         onXChanged: {
-            if (root.closing && x === 372)
+            if (root.closing && x === root.hiddenX)
                 root.finish();
         }
     }
     Timer {
-        interval: 5000
+        interval: 5000 // milliseconds
         running: !root.inPanel
         onTriggered: root.close(false)
     }
@@ -80,8 +81,8 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: 12
-        spacing: 4
+        anchors.margins: Style.spaceMedium
+        spacing: Style.spaceTiny
 
         BarText {
             width: parent.width
@@ -92,14 +93,14 @@ Rectangle {
         BarText {
             width: parent.width
             text: root.modelData?.body ?? ""
-            font.pixelSize: 15
+            font.pixelSize: Style.textSmall
             font.bold: false
             wrapMode: Text.Wrap
         }
 
         Row {
-            spacing: 8
-            topPadding: 6
+            spacing: Style.spaceSmall
+            topPadding: Style.spaceSmall
             visible: buttons.count > 0
 
             Repeater {
@@ -109,7 +110,7 @@ Rectangle {
                 Rectangle {
                     id: button
                     required property NotificationAction modelData
-                    implicitWidth: label.implicitWidth + 24
+                    implicitWidth: label.implicitWidth + 2 * Style.spaceMedium
                     implicitHeight: 28
                     radius: height / 2
                     color: Theme.accent
@@ -118,7 +119,7 @@ Rectangle {
                         id: label
                         anchors.centerIn: parent
                         text: button.modelData.text
-                        font.pixelSize: 14
+                        font.pixelSize: Style.textSmall
                         color: Theme.background
                     }
                     MouseArea {

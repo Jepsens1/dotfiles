@@ -3,7 +3,8 @@ import qs.services
 
 BarModule {
     id: root
-    textSize: 22
+    textSize: Style.iconNormal
+    textFont: Style.iconFont
     readonly property var icons: ({
             "none": "󰂜",
             "notification": "󱅫",

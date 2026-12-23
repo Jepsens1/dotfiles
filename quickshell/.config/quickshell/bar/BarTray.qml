@@ -3,9 +3,10 @@ import Quickshell.Widgets
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
+import qs.services
 
 BarBox {
-    implicitWidth: row.implicitWidth + 22
+    implicitWidth: row.implicitWidth + 2 * Style.barPadding
     visible: SystemTray.items.values.length > 0
 
     RowLayout {
@@ -19,7 +20,7 @@ BarBox {
             IconImage {
                 id: icon
                 required property SystemTrayItem modelData
-                implicitSize: 20
+                implicitSize: Style.iconSmall
                 source: icon.modelData.icon
 
                 QsMenuAnchor {

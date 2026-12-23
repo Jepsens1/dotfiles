@@ -3,8 +3,8 @@ import qs.services
 
 Text {
     color: Theme.foreground
-    font.family: "Inter"
-    font.pixelSize: 18
+    font.family: Style.font
+    font.pixelSize: Style.textNormal
     font.bold: true
     font.features: {
         "tnum": 1
