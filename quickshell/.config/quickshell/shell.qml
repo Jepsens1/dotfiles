@@ -9,6 +9,7 @@ ShellRoot {
     NotificationPanel {}
     PowerMenu {}
     ThemeMenu {}
+    Launcher {}
     Variants {
         model: Quickshell.screens
 
