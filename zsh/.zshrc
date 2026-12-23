@@ -18,3 +18,8 @@ eval "$($HOME/.local/bin/mise activate zsh --shims)" # added by https://mise.run
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
+
+if [[ -t 0 ]]; then
+    ssh-add -l &>/dev/null
+    [[ $? -eq 1 ]] && ssh-add
+fi
