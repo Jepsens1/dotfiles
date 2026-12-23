@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Wayland
 import QtQuick
 import qs.services
 import qs.bar
@@ -10,22 +11,33 @@ PanelWindow {
     screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? null
     anchors.top: true
     anchors.bottom: true
+    anchors.left: true
+    anchors.right: true
     margins.top: 12
     exclusiveZone: 0
     color: "transparent"
-    implicitWidth: 392
-    mask: Region {
-        item: box
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+
+    MouseArea {
+        anchors.fill: parent
+        onClicked: Notifications.togglePanel()
     }
 
     Rectangle {
         id: box
-        width: parent.width
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: 392
         height: title.height + scroll.height + 44
         radius: 12
         color: Theme.background
+        focus: true
+        Keys.onEscapePressed: Notifications.togglePanel()
         border.width: 1
         border.color: Theme.accent
+
+        MouseArea {
+            anchors.fill: parent
+        }
 
         BarText {
             id: title
