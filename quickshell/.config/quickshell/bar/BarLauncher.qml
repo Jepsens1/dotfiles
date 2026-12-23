@@ -3,5 +3,5 @@ import QtQuick
 
 BarModule {
     text: "󰣇"
-    onClicked: Quickshell.execDetached(["walker"])
+    onClicked: Quickshell.execDetached(["qs", "ipc", "call", "launcher", "toggle"])
 }

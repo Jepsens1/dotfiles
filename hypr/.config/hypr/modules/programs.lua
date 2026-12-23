@@ -1,6 +1,6 @@
 global terminal      = "ghostty +new-window"
 global fileManager   = "nautilus"
-global menu          = "walker"
+global menu          = "qs ipc call launcher toggle"
 global browser       = "firefox"
 global hyprlock      = "hyprlock --grace 3"
 global powermenu     = "qs ipc call power toggle"
