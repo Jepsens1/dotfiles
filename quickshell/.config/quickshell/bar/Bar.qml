@@ -10,41 +10,55 @@ PanelWindow {
     anchors.top: true
     anchors.left: true
     anchors.right: true
-    implicitHeight: Style.barHeight
+    implicitHeight: 600
+    exclusiveZone: Style.barHeight
     color: "transparent"
     margins.top: Style.barMargin
+    mask: Region {
+        item: strip
 
-    RowLayout {
-        anchors.left: parent.left
-        anchors.leftMargin: Style.spaceMedium
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: Style.spaceLarge
-        BarLauncher {}
-        BarWorkspaces {
-            screenName: root.modelData?.name ?? ""
+        Region {
+            item: island
+        }
+    }
+
+    Item {
+        id: strip
+        width: parent.width
+        height: Style.barHeight
+
+        RowLayout {
+            anchors.left: parent.left
+            anchors.leftMargin: Style.spaceMedium
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: Style.spaceLarge
+            BarLauncher {}
+            BarWorkspaces {
+                screenName: root.modelData?.name ?? ""
+            }
+        }
+        RowLayout {
+            anchors.right: parent.right
+            anchors.rightMargin: Style.spaceMedium
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: Style.barSpacing
+
+            BarUpdates {}
+            BarCpu {}
+            BarVolume {}
+            BarNetwork {}
+            BarTray {}
         }
     }
 
     Island {
-        anchors.centerIn: parent
+        id: island
+        anchors.horizontalCenter: parent.horizontalCenter
         time: clock.date
         screenName: root.modelData?.name ?? ""
     }
     SystemClock {
         id: clock
         precision: SystemClock.Minutes
-    }
-
-    RowLayout {
-        anchors.right: parent.right
-        anchors.rightMargin: Style.spaceMedium
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: Style.barSpacing
-
-        BarUpdates {}
-        BarCpu {}
-        BarVolume {}
-        BarNetwork {}
-        BarTray {}
     }
 }
