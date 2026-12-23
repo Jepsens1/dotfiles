@@ -17,7 +17,18 @@ PanelWindow {
 
     function toggle() {
         search.text = "";
+        list.currentIndex = 0;
         root.visible = !root.visible;
+    }
+
+    function launch(app) {
+        if (!app)
+            return;
+        root.visible = false;
+        if (app.runInTerminal)
+            Quickshell.execDetached(["uwsm", "app", "--", "ghostty", "-e", ...app.command]);
+        else
+            Quickshell.execDetached(["uwsm", "app", "--", app.id + ".desktop"]);
     }
 
     visible: false
@@ -63,6 +74,10 @@ PanelWindow {
             font.pixelSize: 20
             focus: true
             Keys.onEscapePressed: root.toggle()
+            onTextChanged: list.currentIndex = 0
+            Keys.onDownPressed: list.incrementCurrentIndex()
+            Keys.onUpPressed: list.decrementCurrentIndex()
+            Keys.onReturnPressed: root.launch(root.results[list.currentIndex])
 
             BarText {
                 text: "Search"
@@ -73,7 +88,7 @@ PanelWindow {
         }
         ListView {
             id: list
-            anchors.top: search.botton
+            anchors.top: search.bottom
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -90,7 +105,7 @@ PanelWindow {
                 width: list.width
                 height: 44
                 radius: 8
-                color: "transparent"
+                color: ListView.isCurrentItem ? Theme.gutter : "transparent"
 
                 IconImage {
                     id: icon
@@ -98,7 +113,7 @@ PanelWindow {
                     anchors.leftMargin: 10
                     anchors.verticalCenter: parent.verticalCenter
                     implicitSize: 26
-                    source: Quickshell.iconPath(row.modelData.icon)
+                    source: Quickshell.iconPath(row.modelData.icon, true)
                 }
 
                 BarText {
@@ -106,6 +121,11 @@ PanelWindow {
                     anchors.leftMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.name
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.launch(row.modelData)
                 }
             }
         }
