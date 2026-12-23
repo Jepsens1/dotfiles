@@ -11,8 +11,9 @@ PanelWindow {
     id: root
     readonly property var results: {
         const query = search.text.toLowerCase();
+        const rank = app => app.name.toLowerCase().startsWith(query) ? 0 : 1;
         const apps = DesktopEntries.applications.values;
-        return apps.filter(app => app.name.toLowerCase().includes(query)).sort((a, b) => a.name.localeCompare(b.name));
+        return apps.filter(app => app.name.toLowerCase().includes(query)).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
     }
 
     function toggle() {
