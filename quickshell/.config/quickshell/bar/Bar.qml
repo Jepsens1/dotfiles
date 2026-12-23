@@ -28,6 +28,7 @@ PanelWindow {
     Island {
         anchors.centerIn: parent
         time: clock.date
+        screenName: root.modelData?.name ?? ""
     }
     SystemClock {
         id: clock
