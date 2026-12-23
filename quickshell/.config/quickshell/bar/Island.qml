@@ -146,7 +146,7 @@ Rectangle {
 
         BarText {
             anchors.verticalCenter: parent.verticalCenter
-            text: Qt.formatDateTime(root.time, "ddd d · HH:mm")
+            text: root.time.toLocaleString(Style.locale, "ddd d · HH:mm")
             color: Theme.foreground
         }
     }
@@ -165,11 +165,9 @@ Rectangle {
             }
         }
 
-        BarText {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: Qt.formatDateTime(root.time, "dddd, d. MMMM")
-            font.pixelSize: 24
-            color: Theme.accent
+        IslandCalendar {
+            width: parent.width
+            time: root.time
         }
     }
 

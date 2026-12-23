@@ -30,6 +30,9 @@ Singleton {
     readonly property int barSpacing: 9 // between modules
     readonly property int barPadding: 11 // left and right inside a module
 
+    // Language for days and months
+    readonly property var locale: Qt.locale("da_DK")
+
     // Animations, in milliseconds
     readonly property int animation: 250
 }
