@@ -8,6 +8,7 @@ ShellRoot {
     NotificationPopup {}
     NotificationPanel {}
     PowerMenu {}
+    ThemeMenu {}
     Variants {
         model: Quickshell.screens
 
