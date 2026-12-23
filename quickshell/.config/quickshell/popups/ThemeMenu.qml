@@ -17,6 +17,17 @@ PanelWindow {
         root.visible = !root.visible;
     }
 
+    function pickTheme(index) {
+        root.theme = index;
+        root.wallpaper = 0;
+    }
+    function apply() {
+        const id = Themes.list[root.theme].id;
+        const path = files.get(root.wallpaper, "filePath");
+        root.visible = false;
+        Quickshell.execDetached([root.home + "/.local/bin/theme-apply", id, path]);
+    }
+
     visible: false
     screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? null
     anchors.top: true
@@ -58,6 +69,10 @@ PanelWindow {
         border.color: Theme.accent
         focus: true
         Keys.onEscapePressed: root.toggle()
+        Keys.onTabPressed: root.pickTheme((root.theme + 1) % Themes.list.length)
+        Keys.onLeftPressed: root.wallpaper = Math.max(root.wallpaper - 1, 0)
+        Keys.onRightPressed: root.wallpaper = Math.min(root.wallpaper + 1, files.count - 1)
+        Keys.onReturnPressed: root.apply()
 
         Column {
             id: column
@@ -92,10 +107,7 @@ PanelWindow {
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: {
-                                root.theme = tab.index;
-                                root.wallpaper = 0;
-                            }
+                            onClicked: root.pickTheme(tab.index)
                         }
                     }
                 }
@@ -131,7 +143,10 @@ PanelWindow {
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: root.wallpaper = card.index
+                            onClicked: {
+                                root.wallpaper = card.index;
+                                root.apply();
+                            }
                         }
                     }
                 }
