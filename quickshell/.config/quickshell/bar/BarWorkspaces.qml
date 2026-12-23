@@ -28,17 +28,18 @@ BarBox {
                 required property int modelData
                 readonly property int number: modelData
                 readonly property bool focused: Hyprland.focusedWorkspace?.id === number
+                readonly property bool urgent: Hyprland.workspaces.values.find(w => w.id === number)?.urgent ?? false
 
                 implicitWidth: label.implicitWidth + 2 * Style.spaceSmall
                 implicitHeight: 23
                 radius: height / 2
-                color: box.focused ? Theme.accent : "transparent"
+                color: box.focused ? Theme.accent : box.urgent ? Theme.red : "transparent"
 
                 BarText {
                     id: label
                     anchors.centerIn: parent
                     text: box.number
-                    color: box.focused ? Theme.background : Theme.comment
+                    color: box.focused || box.urgent ? Theme.background : Theme.comment
                 }
 
                 MouseArea {
