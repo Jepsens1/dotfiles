@@ -95,6 +95,7 @@ PanelWindow {
             anchors.bottom: parent.bottom
             anchors.margins: Style.spaceMedium
             clip: true
+            highlightMoveDuration: 100
             model: ScriptModel {
                 values: root.results
             }
