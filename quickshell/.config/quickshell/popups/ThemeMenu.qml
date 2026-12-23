@@ -3,12 +3,15 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import QtQuick
+import Qt.labs.folderlistmodel
 import qs.services
 import qs.bar
 
 PanelWindow {
     id: root
     property int theme: 0
+    property int wallpaper: 0
+    readonly property string home: Quickshell.env("HOME")
 
     function toggle() {
         root.visible = !root.visible;
@@ -31,6 +34,13 @@ PanelWindow {
         function toggle(): void {
             root.toggle();
         }
+    }
+
+    FolderListModel {
+        id: files
+        folder: "file://" + root.home + "/.local/share/wallpapers/" + (Themes.list[root.theme]?.id ?? "")
+        nameFilters: ["*.png", "*.jpg", "*.jpeg", "*.webp"]
+        showDirs: false
     }
 
     MouseArea {
@@ -82,7 +92,46 @@ PanelWindow {
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: root.theme = tab.index
+                            onClicked: {
+                                root.theme = tab.index;
+                                root.wallpaper = 0;
+                            }
+                        }
+                    }
+                }
+            }
+
+            Grid {
+                columns: 3
+                spacing: 12
+
+                Repeater {
+                    model: files
+
+                    Rectangle {
+                        id: card
+                        required property url fileUrl
+                        required property int index
+
+                        width: 272
+                        height: 153
+                        color: Theme.gutter
+                        border.width: index === root.wallpaper ? 3 : 0
+                        border.color: Theme.accent
+
+                        Image {
+                            anchors.fill: parent
+                            anchors.margins: 3
+                            source: card.fileUrl
+                            sourceSize.width: 544
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.wallpaper = card.index
                         }
                     }
                 }
