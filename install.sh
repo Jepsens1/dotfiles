@@ -19,8 +19,6 @@ systemctl --user enable app-com.mitchellh.ghostty.service \
     quickshell.service \
     ssh-agent.socket
 
-elephant service enable
-
 chsh -s "$(command -v zsh)"
 
 curl -fsSL https://mise.run | sh

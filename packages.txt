@@ -60,17 +60,4 @@ zsh-autosuggestions
 zsh-syntax-highlighting
 playerctl
 apple-fonts
-elephant
-elephant-archlinuxpkgs
-elephant-calc
-elephant-clipboard
-elephant-desktopapplications
-elephant-files
-elephant-menus
-elephant-providerlist
-elephant-runner
-elephant-symbols
-elephant-websearch
-elephant-windows
 vscodium
-walker

@@ -29,7 +29,6 @@ REQUIRED_ROLES = (
     "purple",
     *(f"color{index}" for index in range(16)),
 )
-CSS_OUTPUT = (Path.home() / ".config/walker/themes/custom/colors.css",)
 GTK_OUTPUTS = (
     Path.home() / ".config/gtk-3.0/colors.css",
     Path.home() / ".config/gtk-4.0/colors.css",
@@ -104,15 +103,6 @@ def load_colors(path: Path) -> dict[str, str]:
     colors = {key: value for key, value in data.items() if isinstance(value, str)}
     validate_palette(colors, path)
     return colors
-
-
-def palette_css(colors: dict[str, str]) -> str:
-    lines = [
-        f"@define-color {key} {value};"
-        for key, value in colors.items()
-        if HEX.fullmatch(value)
-    ]
-    return "\n".join(lines) + "\n"
 
 
 def color_key(token: str) -> str:
@@ -260,10 +250,6 @@ def apply(theme_id: str, image: Path | None = None):
     root = find_theme_root()
     theme_dir = resolve_theme_dir(root, theme_id)
     colors = load_colors(theme_dir / "colors.toml")
-
-    css = palette_css(colors)
-    for path in CSS_OUTPUT:
-        write_file(path, css)
 
     write_json(
         QUICKSHELL_COLORS,
