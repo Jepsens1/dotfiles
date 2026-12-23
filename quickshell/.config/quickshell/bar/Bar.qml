@@ -25,21 +25,10 @@ PanelWindow {
         }
     }
 
-    RowLayout {
+    Island {
         anchors.centerIn: parent
-        spacing: Style.barSpacing
-
-        BarNotifications {}
-
-        BarModule {
-            text: Qt.formatDateTime(clock.date, "ddd, d. MMMM HH:mm")
-            moduleColor: Theme.accent
-            clickable: false
-        }
-
-        BarMedia {}
+        time: clock.date
     }
-
     SystemClock {
         id: clock
         precision: SystemClock.Minutes
