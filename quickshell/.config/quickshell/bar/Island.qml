@@ -7,13 +7,36 @@ Rectangle {
     property date time
     property string screenName: ""
     property bool volumeShown: false
+    property bool open: false
+    property real progress: open ? 1 : 0
     readonly property bool playing: Media.player?.isPlaying ?? false
 
-    width: header.width + 3 * Style.spaceLarge
-    height: Style.barHeight
+    width: header.width + 3 * Style.spaceLarge + Math.max(0, progress) * Math.max(0, details.width - header.width)
+    height: Style.barHeight + Math.max(0, progress) * (details.height + Style.spaceMedium + Style.spaceLarge)
     radius: Style.barHeight / 2
     color: Theme.background
     clip: true
+
+    Behavior on progress {
+        NumberAnimation {
+            duration: Style.animation
+            easing.type: Easing.OutBack
+        }
+    }
+
+    HoverHandler {
+        id: hover
+        onHoveredChanged: {
+            if (!hovered)
+                root.open = false;
+        }
+    }
+
+    Timer {
+        interval: 150 // milliseconds
+        running: hover.hovered
+        onTriggered: root.open = true
+    }
 
     function showVolume() {
         if (Hyprland.focusedMonitor?.name !== root.screenName)
@@ -126,5 +149,35 @@ Rectangle {
             text: Qt.formatDateTime(root.time, "ddd d · HH:mm")
             color: Theme.foreground
         }
+    }
+
+    Column {
+        id: details
+        anchors.top: header.bottom
+        anchors.topMargin: Style.spaceMedium
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: 334
+        opacity: root.open ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Style.animation
+            }
+        }
+
+        BarText {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: Qt.formatDateTime(root.time, "dddd, d. MMMM")
+            font.pixelSize: 24
+            color: Theme.accent
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        radius: parent.radius
+        color: "transparent"
+        border.width: root.progress > 0 ? Style.border : 0
+        border.color: Theme.accent
     }
 }
