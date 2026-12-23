@@ -4,7 +4,6 @@ import qs.popups
 import qs.bar
 
 ShellRoot {
-    VolumePopup {}
     NotificationPopup {}
     NotificationPanel {}
     PowerMenu {}
@@ -12,7 +11,6 @@ ShellRoot {
     Launcher {}
     Variants {
         model: Quickshell.screens
-
         Bar {}
     }
 }

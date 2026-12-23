@@ -5,6 +5,7 @@ base-devel
 brightnessctl
 btop
 cliphist
+cava
 fastfetch
 fd
 firefox
