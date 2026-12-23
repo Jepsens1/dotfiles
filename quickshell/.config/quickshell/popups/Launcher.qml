@@ -9,8 +9,14 @@ import qs.bar
 
 PanelWindow {
     id: root
+    readonly property var results: {
+        const query = search.text.toLowerCase();
+        const apps = DesktopEntries.applications.values;
+        return apps.filter(app => app.name.toLowerCase().includes(query)).sort((a, b) => a.name.localeCompare(b.name));
+    }
 
     function toggle() {
+        search.text = "";
         root.visible = !root.visible;
     }
 
@@ -45,15 +51,37 @@ PanelWindow {
         color: Theme.background
         border.width: 1
         border.color: Theme.accent
-        focus: true
-        Keys.onEscapePressed: root.toggle()
 
+        TextInput {
+            id: search
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: 20
+            color: Theme.foreground
+            font.family: "Inter"
+            font.pixelSize: 20
+            focus: true
+            Keys.onEscapePressed: root.toggle()
+
+            BarText {
+                text: "Search"
+                font.pixelSize: 20
+                color: Theme.comment
+                visible: search.text === ""
+            }
+        }
         ListView {
             id: list
-            anchors.fill: parent
+            anchors.top: search.botton
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
             anchors.margins: 12
             clip: true
-            model: DesktopEntries.applications
+            model: ScriptModel {
+                values: root.results
+            }
 
             delegate: Rectangle {
                 id: row
