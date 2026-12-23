@@ -57,7 +57,7 @@ PanelWindow {
     }
     Rectangle {
         anchors.centerIn: parent
-        width: 520
+        width: 720
         height: 480
         radius: Style.radius
         color: Theme.background
