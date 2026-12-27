@@ -15,7 +15,7 @@ Rectangle {
     readonly property bool playing: Media.player?.isPlaying ?? false
 
     width: closedWidth + Math.max(0, progress) * Math.max(0, openWidth - closedWidth)
-    height: Style.barHeight + Math.max(0, progress) * (details.height + Style.spaceMedium + Style.spaceLarge)
+    height: Style.barHeight + Math.max(0, progress) * (details.height + Style.spaceSmall + Style.spaceMedium + Style.spaceLarge)
     radius: Style.barHeight / 2
     color: Theme.background
     clip: true
@@ -68,6 +68,7 @@ Rectangle {
 
     Item {
         id: header
+        y: Math.max(0, root.progress) * Style.spaceSmall
         width: parent.width
         height: Style.barHeight
 
