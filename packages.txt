@@ -54,7 +54,6 @@ timeshift
 tmux
 tree-sitter-cli
 ttf-jetbrains-mono-nerd
-udiskie
 ufw
 uwsm
 vim
