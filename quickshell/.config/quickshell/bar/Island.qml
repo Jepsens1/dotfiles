@@ -85,7 +85,7 @@ Rectangle {
     Item {
         id: header
         y: Math.max(0, root.progress) * Style.spaceSmall
-        width: parent.width
+        width: Math.min(parent.width, details.width + 2 * root.margin)
         height: Style.barHeight
 
         BarNotifications {
@@ -209,10 +209,11 @@ Rectangle {
         }
     }
     IslandNotifications {
-        anchors.top: details.top
+        anchors.top: header.top
+        anchors.topMargin: Style.spaceTiny
+        anchors.bottom: details.bottom
         anchors.left: details.right
         anchors.leftMargin: root.margin
-        height: details.height
         opacity: details.opacity
     }
 
