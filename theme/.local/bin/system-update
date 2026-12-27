@@ -1,0 +1,2 @@
+#!/bin/sh
+sudo timeshift --create --comments "Before update" --tags D && yay -Syu

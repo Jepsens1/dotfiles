@@ -10,6 +10,6 @@ BarModule {
         if (mouse.button === Qt.RightButton)
             Updates.refresh();
         else
-            Quickshell.execDetached(["uwsm", "app", "--", "ghostty", "-e", "yay", "-Syu"]);
+            Quickshell.execDetached(["uwsm", "app", "--", "ghostty", "-e", Quickshell.env("HOME") + "/.local/bin/system-update"]);
     }
 }

@@ -32,3 +32,6 @@ sudo systemctl enable greetd.service
 
 # Runs the Timeshift snapshot schedule
 sudo systemctl enable --now cronie.service
+
+# Cleans the package cache weekly, keeps 3 versions
+sudo systemctl enable --now paccache.timer
