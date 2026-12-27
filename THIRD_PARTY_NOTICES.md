@@ -34,12 +34,6 @@ The source repository states no license and notes that most of its images are co
 
 The Wallhaven page states no license or original source, and no license is claimed for this file. The Arch Linux logo is a trademark of the Arch Linux project. If you are the rightful owner and would like the image removed, please open an issue.
 
-## Bibata Modern Ice cursor theme
-
-- `bibata/.local/share/icons/Bibata-Modern-Ice/` — from [ful1e5/Bibata_Cursor](https://github.com/ful1e5/Bibata_Cursor), copyright © 2018 Abdulkaiz Khatri.
-
-Licensed under the GNU General Public License, version 3 or (at your option) any later version. The license text is included at `bibata/.local/share/icons/Bibata-Modern-Ice/LICENSE`.
-
 ## DiceBear avatar
 
 - `hypr/.face.icon` — "Voxel Bot" by [DiceBear](https://www.dicebear.com).
