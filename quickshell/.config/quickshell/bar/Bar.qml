@@ -45,6 +45,7 @@ PanelWindow {
 
             BarUpdates {}
             BarCpu {}
+            BarBattery {}
             BarNetwork {}
             BarTray {}
         }
