@@ -3,8 +3,15 @@ export EDITOR="nvim"
 export SUDO_EDITOR="$EDITOR"
 
 HISTFILE=~/.histfile
-HISTSIZE=10000
+HISTSIZE=50000
 SAVEHIST=50000
+
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+source <(fzf --zsh)
 
 alias ls='ls -l --color=auto'
 alias ll='ls -la --color=auto'
