@@ -30,10 +30,17 @@ BarBox {
                 readonly property bool focused: Hyprland.focusedWorkspace?.id === number
                 readonly property bool urgent: Hyprland.workspaces.values.find(w => w.id === number)?.urgent ?? false
 
-                implicitWidth: implicitHeight
-                implicitHeight: 28
+                implicitWidth: box.focused ? 44 : implicitHeight
+                implicitHeight: 24
                 radius: height / 2
                 color: box.focused ? Theme.accent : box.urgent ? Theme.red : "transparent"
+
+                Behavior on implicitWidth {
+                    NumberAnimation {
+                        duration: Style.animation
+                        easing.type: Easing.OutBack
+                    }
+                }
 
                 BarText {
                     id: label
