@@ -9,6 +9,14 @@ Column {
     spacing: Style.spaceMedium
     visible: Media.player !== null
 
+    function jump(x) {
+        const player = Media.player;
+        if (!player?.canSeek)
+            return;
+        root.position = x / line.width * player.length;
+        player.position = root.position;
+    }
+
     function clock(seconds) {
         const h = Math.floor(seconds / 3600);
         const m = Math.floor(seconds / 60) % 60;
@@ -104,6 +112,7 @@ Column {
             color: Theme.comment
         }
         Rectangle {
+            id: line
             anchors.left: elapsed.right
             anchors.right: total.left
             anchors.margins: Style.spaceSmall
@@ -117,6 +126,13 @@ Column {
                 height: parent.height
                 radius: height / 2
                 color: Theme.purple
+            }
+            MouseArea {
+                anchors.fill: parent
+                anchors.topMargin: -Style.spaceSmall
+                anchors.bottomMargin: -Style.spaceSmall
+                cursorShape: Qt.PointingHandCursor
+                onClicked: mouse => root.jump(mouse.x)
             }
         }
     }
