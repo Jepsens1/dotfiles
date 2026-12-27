@@ -199,6 +199,7 @@ Rectangle {
         }
 
         IslandCalendar {
+            active: root.open
             width: parent.width
             time: root.time
         }

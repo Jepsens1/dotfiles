@@ -5,13 +5,44 @@ import qs.services
 Column {
     id: root
     property date time
+    property bool active: false
+    property int offset: 0
+    readonly property date shown: new Date(time.getFullYear(), time.getMonth() + offset, 1)
     spacing: Style.spaceSmall
+    onActiveChanged: offset = 0
+    Item {
+        width: parent.width
+        height: title.height
 
-    BarText {
-        anchors.horizontalCenter: parent.horizontalCenter
-        text: root.time.toLocaleString(Style.locale, "dddd d. MMMM")
-        font.pixelSize: 24
-        color: Theme.accent
+        IslandButton {
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            text: "󰅁"
+            font.pixelSize: 24
+            onClicked: root.offset--
+        }
+
+        BarText {
+            id: title
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: root.offset === 0 ? root.time.toLocaleString(Style.locale, "dddd d. MMMM") : root.shown.toLocaleString(Style.locale, "MMMM yyyy")
+            font.pixelSize: 24
+            color: Theme.accent
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.offset = 0
+            }
+        }
+
+        IslandButton {
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            text: "󰅂"
+            font.pixelSize: 24
+            onClicked: root.offset++
+        }
     }
 
     DayOfWeekRow {
@@ -31,8 +62,8 @@ Column {
         id: grid
         width: parent.width
         height: 180
-        month: root.time.getMonth()
-        year: root.time.getFullYear()
+        month: root.shown.getMonth()
+        year: root.shown.getFullYear()
         locale: Style.locale
 
         delegate: Item {
