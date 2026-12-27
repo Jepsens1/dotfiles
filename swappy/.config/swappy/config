@@ -2,4 +2,5 @@
 save_dir=$HOME/Pictures/screenshots
 line_size=5
 text_size=20
-text_font=sans-serif
+text_font=Inter
+early_exit=true
