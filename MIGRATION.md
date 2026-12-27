@@ -101,6 +101,7 @@ Log out and in again, so the new environment is loaded.
 - [ ] The cursor looks right
 - [ ] In a new terminal, `Tab` completes commands and `Ctrl + R` searches the history
 - [ ] Pictures, PDFs, and videos open in Loupe, Papers, and mpv
+- [ ] `SUPER + CTRL + V` shows the clipboard history, and a password copied from 1Password is not in it
 
 ## 4. Monitors
 

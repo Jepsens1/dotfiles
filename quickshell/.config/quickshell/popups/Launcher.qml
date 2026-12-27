@@ -9,8 +9,11 @@ import qs.bar
 
 PanelWindow {
     id: root
+    readonly property bool history: search.text.startsWith(":")
     readonly property var results: {
         const query = search.text.toLowerCase();
+        if (root.history)
+            return Clipboard.items.filter(item => item.name.toLowerCase().includes(query.slice(1).trim()));
         const rank = app => app.name.toLowerCase().startsWith(query) ? 0 : 1;
         const apps = DesktopEntries.applications.values;
         return apps.filter(app => app.name.toLowerCase().includes(query)).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
@@ -26,11 +29,16 @@ PanelWindow {
         if (!app)
             return;
         root.visible = false;
-        if (app.runInTerminal)
+        if (root.history)
+            Clipboard.copy(app);
+        else if (app.runInTerminal)
             Quickshell.execDetached(["uwsm", "app", "--", "ghostty", "-e", ...app.command]);
         else
             Quickshell.execDetached(["uwsm", "app", "--", app.id + ".desktop"]);
     }
+
+    onHistoryChanged: if (root.history)
+        Clipboard.refresh()
 
     visible: false
     screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? null
@@ -48,6 +56,11 @@ PanelWindow {
 
         function toggle(): void {
             root.toggle();
+        }
+
+        function clipboard(): void {
+            root.toggle();
+            search.text = ":";
         }
     }
 
@@ -122,6 +135,10 @@ PanelWindow {
                     anchors.left: icon.right
                     anchors.leftMargin: Style.spaceMedium
                     anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: parent.right
+                    anchors.rightMargin: Style.spaceMedium
+                    elide: Text.ElideRight
+                    textFormat: Text.PlainText
                     text: row.modelData.name
                 }
                 MouseArea {

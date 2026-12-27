@@ -1,6 +1,7 @@
 global terminal      = "ghostty +new-window"
 global fileManager   = "uwsm app -- nautilus"
 global menu          = "qs ipc call launcher toggle"
+global clipboardmenu = "qs ipc call launcher clipboard"
 global browser       = "uwsm app -- firefox"
 global hyprlock      = "hyprlock --grace 3"
 global powermenu     = "qs ipc call power toggle"

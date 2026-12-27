@@ -15,6 +15,7 @@ yay -S --needed - <packages.txt
 
 systemctl --user enable app-com.mitchellh.ghostty.service \
     hyprpolkitagent.service \
+    cliphist.service \
     hypridle.service \
     quickshell.service \
     ssh-agent.socket
