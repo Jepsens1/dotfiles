@@ -1,7 +1,11 @@
 export XCURSOR_THEME=Bibata-Modern-Ice
 export XCURSOR_SIZE=24
-export LIBVA_DRIVER_NAME=nvidia
-export __GLX_VENDOR_LIBRARY_NAME=nvidia
+
+if [ -d /sys/module/nvidia ]; then
+    export LIBVA_DRIVER_NAME=nvidia
+    export __GLX_VENDOR_LIBRARY_NAME=nvidia
+fi
+
 export ELECTRON_OZONE_PLATFORM_HINT=auto
 export GTK_IM_MODULE=simple
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
