@@ -9,9 +9,12 @@ Rectangle {
     property bool volumeShown: false
     property bool open: false
     property real progress: open ? 1 : 0
+    readonly property real margin: 1.5 * Style.spaceLarge
+    readonly property real openWidth: details.width + 2 * margin
+    readonly property real closedWidth: bell.width + clock.width + 2 * margin + Style.spaceMedium + (middle.visible ? middle.width + Style.spaceMedium : 0) - Style.barPadding
     readonly property bool playing: Media.player?.isPlaying ?? false
 
-    width: header.width + 3 * Style.spaceLarge + Math.max(0, progress) * Math.max(0, details.width - header.width)
+    width: closedWidth + Math.max(0, progress) * Math.max(0, openWidth - closedWidth)
     height: Style.barHeight + Math.max(0, progress) * (details.height + Style.spaceMedium + Style.spaceLarge)
     radius: Style.barHeight / 2
     color: Theme.background
@@ -63,16 +66,19 @@ Rectangle {
         }
     }
 
-    Row {
+    Item {
         id: header
-        anchors.horizontalCenter: parent.horizontalCenter
+        width: parent.width
         height: Style.barHeight
-        spacing: Style.spaceLarge
 
-        BarNotifications {}
+        BarNotifications {
+            id: bell
+            x: root.margin - Style.barPadding
+        }
 
         Item {
             id: middle
+            x: (bell.x + bell.width + clock.x - width) / 2
             width: root.volumeShown ? 150 : root.playing ? 110 : 0
             height: parent.height
             visible: width > 0
@@ -145,6 +151,9 @@ Rectangle {
         }
 
         BarText {
+            id: clock
+            anchors.right: parent.right
+            anchors.rightMargin: root.margin
             anchors.verticalCenter: parent.verticalCenter
             text: root.time.toLocaleString(Style.locale, "ddd d · HH:mm")
             color: Theme.foreground
