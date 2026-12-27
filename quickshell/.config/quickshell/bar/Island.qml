@@ -8,6 +8,7 @@ Rectangle {
     property string screenName: ""
     property bool volumeShown: false
     property bool open: false
+    readonly property real column: Math.min(width, details.width + 2 * margin)
     property real progress: open ? 1 : 0
     readonly property bool pinned: Notifications.panelOpen && Hyprland.focusedMonitor?.name === screenName
     readonly property bool active: hover.hovered || volumeSlider.dragging || pinned
@@ -85,7 +86,8 @@ Rectangle {
     Item {
         id: header
         y: Math.max(0, root.progress) * Style.spaceSmall
-        width: Math.min(parent.width, details.width + 2 * root.margin)
+        x: (root.column - width) / 2
+        width: Math.min(root.column, root.closedWidth)
         height: Style.barHeight
 
         BarNotifications {
