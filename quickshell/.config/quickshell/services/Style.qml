@@ -25,8 +25,8 @@ Singleton {
     readonly property int cardWidth: 360
 
     // Bar
-    readonly property int barHeight: 29
-    readonly property int barMargin: 7 // above the bar
+    readonly property int barHeight: 32
+    readonly property int barMargin: 8 // above the bar
     readonly property int barSpacing: 9 // between modules
     readonly property int barPadding: 11 // left and right inside a module
 

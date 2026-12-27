@@ -18,7 +18,7 @@ BarBox {
     RowLayout {
         id: row
         anchors.centerIn: parent
-        spacing: 7
+        spacing: Style.spaceSmall
 
         Repeater {
             model: root.workspacesFor(root.screenName)
@@ -30,8 +30,8 @@ BarBox {
                 readonly property bool focused: Hyprland.focusedWorkspace?.id === number
                 readonly property bool urgent: Hyprland.workspaces.values.find(w => w.id === number)?.urgent ?? false
 
-                implicitWidth: label.implicitWidth + 2 * Style.spaceSmall
-                implicitHeight: 23
+                implicitWidth: implicitHeight
+                implicitHeight: 28
                 radius: height / 2
                 color: box.focused ? Theme.accent : box.urgent ? Theme.red : "transparent"
 
