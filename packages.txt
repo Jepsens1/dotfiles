@@ -25,14 +25,17 @@ inter-font
 lazygit
 libnewt
 lolcat
+loupe
 luarocks
 nautilus
 neovim
 networkmanager
 noto-fonts-emoji
 nwg-look
+mpv
 obs-studio
 openssh
+papers
 pacman-contrib
 papirus-icon-theme
 pavucontrol
