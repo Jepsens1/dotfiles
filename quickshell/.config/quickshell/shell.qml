@@ -5,7 +5,6 @@ import qs.bar
 
 ShellRoot {
     NotificationPopup {}
-    NotificationPanel {}
     PowerMenu {}
     ThemeMenu {}
     Launcher {}

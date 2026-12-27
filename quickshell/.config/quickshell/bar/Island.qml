@@ -9,9 +9,10 @@ Rectangle {
     property bool volumeShown: false
     property bool open: false
     property real progress: open ? 1 : 0
-    readonly property bool active: hover.hovered || volumeSlider.dragging
+    readonly property bool pinned: Notifications.panelOpen && Hyprland.focusedMonitor?.name === screenName
+    readonly property bool active: hover.hovered || volumeSlider.dragging || pinned
     readonly property real margin: 1.5 * Style.spaceLarge
-    readonly property real openWidth: details.width + 2 * margin
+    property real openWidth: details.width + 2 * margin + (Notifications.count > 0 ? Style.cardWidth + margin : 0)
     readonly property real closedWidth: bell.width + clock.width + 2 * margin + Style.spaceMedium + (middle.visible ? middle.width + Style.spaceMedium : 0) - Style.barPadding
     readonly property bool playing: Media.player?.isPlaying ?? false
 
@@ -25,6 +26,13 @@ Rectangle {
         NumberAnimation {
             duration: Style.animation
             easing.type: Easing.OutBack
+        }
+    }
+
+    Behavior on openWidth {
+        NumberAnimation {
+            duration: Style.animation
+            easing.type: Easing.OutCubic
         }
     }
 
@@ -173,7 +181,8 @@ Rectangle {
         id: details
         anchors.top: header.bottom
         anchors.topMargin: Style.spaceMedium
-        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.left: parent.left
+        anchors.leftMargin: root.margin
         width: 334
         spacing: Style.spaceMedium
         opacity: root.open ? 1 : 0
@@ -198,6 +207,13 @@ Rectangle {
             id: volumeSlider
             width: parent.width
         }
+    }
+    IslandNotifications {
+        anchors.top: details.top
+        anchors.left: details.right
+        anchors.leftMargin: root.margin
+        height: details.height
+        opacity: details.opacity
     }
 
     Rectangle {
