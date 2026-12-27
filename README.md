@@ -73,9 +73,11 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 
 To use the spare kernel, choose **Advanced options for Arch Linux** and then **linux-lts**. systemd-boot needs its own entry instead.
 
-## Current machine
+## Monitors and keyboard
 
-`hyprland.lua` and `hyprlock.conf` use monitor `HDMI-A-1` and keyboard layout `dk`. Change those if this PC is different. `hyprctl monitors` prints the output name.
+Monitors are detected automatically. If the size, refresh rate, or scale is wrong, add the monitor to `hypr/.config/hypr/modules/monitors.lua`. `hyprctl monitors` prints its name and description. All machines share this file, because Hyprland ignores monitors that are not connected.
+
+The keyboard layout is `dk`, set in `hypr/.config/hypr/modules/input.lua` and by `/etc/vconsole.conf` for the login screen.
 
 ## Neovim
 

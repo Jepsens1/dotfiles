@@ -7,13 +7,6 @@ BarBox {
     id: root
     implicitWidth: row.implicitWidth + 6
     property string screenName: ""
-    function workspacesFor(name) {
-        if (name === "DP-2")
-            return [6, 7];
-        if (name.startsWith("HEADLESS"))
-            return [8, 9];
-        return [1, 2, 3, 4, 5];
-    }
 
     RowLayout {
         id: row
@@ -21,7 +14,7 @@ BarBox {
         spacing: Style.spaceSmall
 
         Repeater {
-            model: root.workspacesFor(root.screenName)
+            model: Workspaces.forMonitor(root.screenName)
 
             Rectangle {
                 id: box

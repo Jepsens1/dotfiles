@@ -104,13 +104,14 @@ Log out and in again, so the new environment is loaded.
 
 ## 4. Monitors
 
-The repo has the settings of one machine. `git diff main old-setup -- hypr` shows what this machine used before.
+All machines share `main`. Monitors are detected automatically, and settings for monitors that are not connected are ignored. `git diff main old-setup -- hypr` shows what this machine used before.
 
-- [ ] `hypr/.config/hypr/modules/monitors.lua`: names, sizes, scales, and workspaces. Give headless monitors scale 1, or the bar overlaps
-- [ ] `hypr/.config/hypr/hyprlock.conf`: every `monitor =` line. Check that the lock screen can be unlocked
-- [ ] `quickshell/.config/quickshell/bar/BarWorkspaces.qml`: `workspacesFor` has the right numbers per monitor
-- [ ] `uwsm/.config/uwsm/env`: remove the Nvidia lines if this machine has no Nvidia card
-- [ ] Decide how to keep these settings apart, for example one file per hostname, so the machines do not overwrite each other
+- [ ] `hyprctl monitors` shows the right size, refresh rate, and scale. If not, add the monitor to `hypr/.config/hypr/modules/monitors.lua`. Use `output = "desc:<model>"` if the port name is already in the file, and leave out the serial number
+- [ ] Headless monitors have scale 1, or the bar overlaps
+- [ ] Every monitor has its `hl.workspace_rule` lines in the same file, with the exact port name. The bar reads its numbers from them, and shows 1 to 5 for a monitor without any
+- [ ] Workspaces 1 to 5 belong to `HDMI-A-1` in the repo. If the first monitor here has another name, change it in those lines; a machine with one monitor does not need them
+- [ ] The lock screen shows on all monitors and can be unlocked
+- [ ] After pushing, `git pull` on another machine changes nothing there
 
 ### Laptop only
 
