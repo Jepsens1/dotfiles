@@ -9,6 +9,7 @@ Rectangle {
     property bool volumeShown: false
     property bool open: false
     property real progress: open ? 1 : 0
+    readonly property bool active: hover.hovered || volumeSlider.dragging
     readonly property real margin: 1.5 * Style.spaceLarge
     readonly property real openWidth: details.width + 2 * margin
     readonly property real closedWidth: bell.width + clock.width + 2 * margin + Style.spaceMedium + (middle.visible ? middle.width + Style.spaceMedium : 0) - Style.barPadding
@@ -29,20 +30,27 @@ Rectangle {
 
     HoverHandler {
         id: hover
-        onHoveredChanged: {
-            if (!hovered)
-                root.open = false;
-        }
+    }
+
+    onActiveChanged: {
+        if (!active)
+            open = false;
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.NoButton
+        onWheel: wheel => Audio.changeVolume(wheel.angleDelta.y / 120 * 0.01)
     }
 
     Timer {
         interval: 150 // milliseconds
-        running: hover.hovered
+        running: root.active
         onTriggered: root.open = true
     }
 
     function showVolume() {
-        if (Hyprland.focusedMonitor?.name !== root.screenName)
+        if (root.open || Hyprland.focusedMonitor?.name !== root.screenName)
             return;
         root.volumeShown = true;
         volumeTimer.restart();
@@ -167,6 +175,7 @@ Rectangle {
         anchors.topMargin: Style.spaceMedium
         anchors.horizontalCenter: parent.horizontalCenter
         width: 334
+        spacing: Style.spaceMedium
         opacity: root.open ? 1 : 0
 
         Behavior on opacity {
@@ -178,6 +187,11 @@ Rectangle {
         IslandCalendar {
             width: parent.width
             time: root.time
+        }
+
+        IslandVolume {
+            id: volumeSlider
+            width: parent.width
         }
     }
 
