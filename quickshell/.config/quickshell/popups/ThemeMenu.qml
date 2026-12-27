@@ -11,17 +11,25 @@ PanelWindow {
     id: root
     property int theme: 0
     property int wallpaper: 0
+    property string current: ""
     readonly property int columns: 3
     readonly property int previewWidth: 272
     readonly property string home: Quickshell.env("HOME")
 
     function toggle() {
         root.visible = !root.visible;
+        if (root.visible)
+            findCurrent.running = true;
     }
 
     function pickTheme(index) {
         root.theme = index;
-        root.wallpaper = 0;
+        root.pickWallpaper();
+    }
+
+    function pickWallpaper() {
+        const name = root.current.split("/").pop();
+        root.wallpaper = Math.max(0, files.indexOf(files.folder + "/" + name));
     }
     function apply() {
         const id = Themes.list[root.theme].id;
@@ -48,12 +56,27 @@ PanelWindow {
             root.toggle();
         }
     }
+    Process {
+        id: findCurrent
+        command: ["readlink", "-f", root.home + "/.cache/theme/current-wallpaper"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                root.current = text.trim();
+                const id = root.current.split("/").slice(-2)[0];
+                root.pickTheme(Math.max(0, Themes.list.findIndex(t => t.id === id)));
+            }
+        }
+    }
 
     FolderListModel {
         id: files
         folder: "file://" + root.home + "/.local/share/wallpapers/" + (Themes.list[root.theme]?.id ?? "")
         nameFilters: ["*.png", "*.jpg", "*.jpeg", "*.webp"]
         showDirs: false
+        onStatusChanged: {
+            if (status === FolderListModel.Ready)
+                root.pickWallpaper();
+        }
     }
 
     MouseArea {
