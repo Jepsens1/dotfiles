@@ -25,3 +25,7 @@ curl -fsSL https://mise.run | sh
 "$HOME/.local/bin/mise" install
 
 curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+
+# Login screen, starts on the next boot
+sudo install -Dm644 greetd.toml /etc/greetd/config.toml
+sudo systemctl enable greetd.service

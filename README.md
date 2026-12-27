@@ -1,6 +1,6 @@
 # Dotfiles
 
-Arch + Hyprland config. Each top-level directory is a GNU Stow package. `install.sh`, `packages.txt`, `README.md`, `THIRD_PARTY_NOTICES.md`, and `AGENTS.md` are not.
+Arch + Hyprland config. Each top-level directory is a GNU Stow package. `install.sh`, `packages.txt`, `greetd.toml`, `README.md`, `THIRD_PARTY_NOTICES.md`, and `AGENTS.md` are not.
 
 ## New machine
 
@@ -13,7 +13,7 @@ stow --no-folding */
 ~/.local/bin/theme-apply tokyo-night
 ```
 
-`--no-folding` is only needed on that first stow. It keeps missing directories from becoming one symlink into the repo, so `mise` and `theme-apply` do not write into git. Later restows do not need the flag while those directories exist. Git and Stow are bootstrapped first because they are needed to clone and stow the dotfiles; Stow is also listed in `packages.txt`. Run `install.sh` as your normal user, not as root. It asks for your password if `yay` is missing, installs the packages, mise, and OpenCode; enables the Ghostty, hyprpolkitagent, hypridle, and Quickshell user services and the SSH agent socket; and sets your login shell to Zsh with `chsh`. `chsh` may ask for your password, and the change takes effect on your next login.
+`--no-folding` is only needed on that first stow. It keeps missing directories from becoming one symlink into the repo, so `mise` and `theme-apply` do not write into git. Later restows do not need the flag while those directories exist. Git and Stow are bootstrapped first because they are needed to clone and stow the dotfiles; Stow is also listed in `packages.txt`. Run `install.sh` as your normal user, not as root. It asks for your password if `yay` is missing, installs the packages, mise, and OpenCode; enables the Ghostty, hyprpolkitagent, hypridle, and Quickshell user services and the SSH agent socket; sets your login shell to Zsh with `chsh`; and copies the login screen config to `/etc` and enables greetd. `chsh` and `sudo` may ask for your password. The new shell takes effect on your next login, and the login screen on the next boot.
 
 The final command generates theme files from the TTY before you log in to Hyprland. `install.sh` does not generate them. Hyprland will not start without `~/.config/hypr/custom/colors.lua`.
 
@@ -21,7 +21,15 @@ A wallpaper is optional. GTK reload may fail in the TTY. That is fine if `colors
 
 ## Hyprland session
 
-UWSM is included in `packages.txt`; choose **Hyprland (uwsm-managed)** at login. SDDM is not installed or enabled by these dotfiles, so install and enable it separately if needed.
+UWSM is included in `packages.txt`; the login screen starts it by default. If you pick a session with `F3`, choose **Hyprland (uwsm-managed)**.
+
+The login screen is greetd with tuigreet. Its config is `greetd.toml`, which `install.sh` copies to `/etc/greetd/config.toml`. Stow only handles `$HOME`, so copy it again after a change:
+
+```bash
+sudo install -Dm644 greetd.toml /etc/greetd/config.toml
+```
+
+Only one display manager can be enabled. If the machine already uses another one, such as SDDM, disable it before running `install.sh`. If the login screen fails, press `Ctrl + Alt + F2`, log in, and run `sudo systemctl disable greetd`. After a reboot, log in on the first TTY and start Hyprland with `uwsm start hyprland.desktop`.
 
 `ufw` is installed and not enabled. Enable it on a machine you own. Skip that on a work network that already has firewall rules.
 
