@@ -184,6 +184,11 @@ Rectangle {
             }
         }
 
+        IslandMusic {
+            active: root.open
+            width: parent.width
+        }
+
         IslandCalendar {
             width: parent.width
             time: root.time
