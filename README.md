@@ -1,8 +1,10 @@
 # Dotfiles
 
-Arch + Hyprland config. Each top-level directory is a GNU Stow package. `install.sh`, `packages.txt`, `greetd.toml`, `README.md`, `THIRD_PARTY_NOTICES.md`, and `AGENTS.md` are not.
+Arch + Hyprland config. Each top-level directory is a GNU Stow package. `install.sh`, `packages.txt`, `greetd.toml`, `README.md`, `MIGRATION.md`, `THIRD_PARTY_NOTICES.md`, and `AGENTS.md` are not.
 
 ## New machine
+
+To update a machine that still has Waybar and Walker, follow `MIGRATION.md` instead.
 
 ```bash
 sudo pacman -S --needed git stow
@@ -43,6 +45,33 @@ Timeshift saves the system so a bad update can be undone. `install.sh` installs 
 - **Filters:** exclude `/var/lib/libvirt/images/**`, `/var/cache/pacman/pkg/**`, and `/usr/share/ollama/**`.
 
 Run `sudo timeshift --create --comments "Before update"` before a big update and `sudo timeshift --restore` to go back. Snapshots are on the same disk and leave out `$HOME`, so they do not replace a backup of your own files.
+
+`system-update` takes a snapshot and then runs `yay -Syu`. The updates button in the bar runs it too.
+
+## Spare kernel
+
+`linux-lts` is an older, well-tested kernel to start if a kernel update fails. It is not in `packages.txt`, because the graphics driver and boot loader depend on the machine.
+
+```bash
+sudo pacman -S linux-lts linux-lts-headers
+```
+
+Every driver outside the kernel must exist for both kernels. `*-dkms` packages, such as `nvidia-open-dkms`, are built for both when the headers are installed. With `nvidia-open`, also install `nvidia-open-lts`. Check with `dkms status`.
+
+GRUB puts `linux-lts` first, so set the normal kernel as the default in `/etc/default/grub`, and leave time to choose:
+
+```bash
+GRUB_TOP_LEVEL="/boot/vmlinuz-linux"
+GRUB_TIMEOUT=3
+```
+
+Then update the menu:
+
+```bash
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+To use the spare kernel, choose **Advanced options for Arch Linux** and then **linux-lts**. systemd-boot needs its own entry instead.
 
 ## Current machine
 
