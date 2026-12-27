@@ -29,3 +29,6 @@ curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
 # Login screen, starts on the next boot
 sudo install -Dm644 greetd.toml /etc/greetd/config.toml
 sudo systemctl enable greetd.service
+
+# Runs the Timeshift snapshot schedule
+sudo systemctl enable --now cronie.service

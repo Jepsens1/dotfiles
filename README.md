@@ -13,7 +13,7 @@ stow --no-folding */
 ~/.local/bin/theme-apply tokyo-night
 ```
 
-`--no-folding` is only needed on that first stow. It keeps missing directories from becoming one symlink into the repo, so `mise` and `theme-apply` do not write into git. Later restows do not need the flag while those directories exist. Git and Stow are bootstrapped first because they are needed to clone and stow the dotfiles; Stow is also listed in `packages.txt`. Run `install.sh` as your normal user, not as root. It asks for your password if `yay` is missing, installs the packages, mise, and OpenCode; enables the Ghostty, hyprpolkitagent, hypridle, and Quickshell user services and the SSH agent socket; sets your login shell to Zsh with `chsh`; and copies the login screen config to `/etc` and enables greetd. `chsh` and `sudo` may ask for your password. The new shell takes effect on your next login, and the login screen on the next boot.
+`--no-folding` is only needed on that first stow. It keeps missing directories from becoming one symlink into the repo, so `mise` and `theme-apply` do not write into git. Later restows do not need the flag while those directories exist. Git and Stow are bootstrapped first because they are needed to clone and stow the dotfiles; Stow is also listed in `packages.txt`. Run `install.sh` as your normal user, not as root. It asks for your password if `yay` is missing, installs the packages, mise, and OpenCode; enables the Ghostty, hyprpolkitagent, hypridle, and Quickshell user services and the SSH agent socket; sets your login shell to Zsh with `chsh`; copies the login screen config to `/etc` and enables greetd; and enables cronie for Timeshift. `chsh` and `sudo` may ask for your password. The new shell takes effect on your next login, and the login screen on the next boot.
 
 The final command generates theme files from the TTY before you log in to Hyprland. `install.sh` does not generate them. Hyprland will not start without `~/.config/hypr/custom/colors.lua`.
 
@@ -32,6 +32,17 @@ sudo install -Dm644 greetd.toml /etc/greetd/config.toml
 Only one display manager can be enabled. If the machine already uses another one, such as SDDM, disable it before running `install.sh`. If the login screen fails, press `Ctrl + Alt + F2`, log in, and run `sudo systemctl disable greetd`. After a reboot, log in on the first TTY and start Hyprland with `uwsm start hyprland.desktop`.
 
 `ufw` is installed and not enabled. Enable it on a machine you own. Skip that on a work network that already has firewall rules.
+
+## Snapshots
+
+Timeshift saves the system so a bad update can be undone. `install.sh` installs it and enables `cronie`, which runs the schedule. The settings contain the disk's ID, so they are not in this repo. Open Timeshift once on each machine and choose:
+
+- **Type:** RSYNC. BTRFS mode needs the system in a subvolume named `@`.
+- **Levels:** 5 daily and 3 weekly.
+- **Home folders:** exclude all.
+- **Filters:** exclude `/var/lib/libvirt/images/**`, `/var/cache/pacman/pkg/**`, and `/usr/share/ollama/**`.
+
+Run `sudo timeshift --create --comments "Before update"` before a big update and `sudo timeshift --restore` to go back. Snapshots are on the same disk and leave out `$HOME`, so they do not replace a backup of your own files.
 
 ## Current machine
 
