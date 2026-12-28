@@ -34,7 +34,9 @@ return {
         vim.lsp.config("qmlls", {
             cmd = { "qmlls6" },
         })
-        vim.lsp.enable("qmlls")
+        if vim.fn.executable("qmlls6") == 1 then
+            vim.lsp.enable("qmlls")
+        end
 
         require("mason-lspconfig").setup({
             ensure_installed = {
