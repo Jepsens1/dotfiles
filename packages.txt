@@ -32,7 +32,6 @@ nautilus
 neovim
 networkmanager
 noto-fonts-emoji
-nwg-look
 mpv
 obs-studio
 openssh
