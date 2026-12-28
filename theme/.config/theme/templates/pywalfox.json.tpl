@@ -10,7 +10,7 @@
     "color5": "{{ magenta }}",
     "color6": "",
     "color7": "{{ background_highlight }}",
-    "color8": "",
+    "color8": "{{ gutter }}",
     "color9": "",
     "color10": "{{ accent }}",
     "color11": "",
