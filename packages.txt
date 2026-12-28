@@ -2,7 +2,7 @@ adw-gtk-theme
 alsa-utils
 awww
 base-devel
-bibata-cursor-theme-bin
+capitaine-cursors
 brightnessctl
 btop
 cliphist
