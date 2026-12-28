@@ -8,4 +8,9 @@ fi
 
 export ELECTRON_OZONE_PLATFORM_HINT=auto
 export GTK_IM_MODULE=simple
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
+if [ -x /opt/1Password/1password ]; then
+    export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+else
+    export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+fi

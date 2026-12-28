@@ -26,7 +26,7 @@ eval "$($HOME/.local/bin/mise activate zsh --shims)" # added by https://mise.run
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
 
-if [[ -t 0 ]]; then
+if [[ -t 0 && $SSH_AUTH_SOCK != *1password* ]]; then
     ssh-add -l &>/dev/null
     [[ $? -eq 1 ]] && ssh-add
 fi
