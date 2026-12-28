@@ -1,0 +1,57 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": { "source": "arch", "padding": { "top": 3, "left": 2, "right": 4 } },
+    "display": { "separator": " -> ", "constants": ["────────────────────────"] },
+    "modules": [
+        // Hardware
+        { "type": "custom", "format": "{#90}┌{$1}{$1}┐\u001b[30D Hardware " },
+        { "type": "title", "key": "󰌢 PC", "keyColor": "green", "format": "{user-name}@{host-name}" },
+        { "type": "board", "key": "│ ├󰚗", "keyColor": "green", "format": "{name}" },
+        { "type": "cpu", "key": "│ ├{icon}", "keyColor": "green" },
+        { "type": "gpu", "key": "│ ├{icon}", "keyColor": "green", "hideType": "integrated" },
+        { "type": "disk", "key": "│ ├{icon}", "keyColor": "green" },
+        { "type": "memory", "key": "│ ├{icon}", "keyColor": "green" },
+        { "type": "display", "key": "│ ├󰍹", "keyColor": "green", "format": "{width}x{height} @ {refresh-rate}Hz" },
+        { "type": "player", "key": "│ ├{icon}", "keyColor": "green" },
+        { "type": "media", "key": "│ ├󰝚", "keyColor": "green" },
+        { "type": "sound", "key": "│ └{icon}", "keyColor": "green" },
+        { "type": "custom", "format": "{#90}└{$1}{$1}┘" },
+        "break",
+
+        // Software
+        { "type": "custom", "format": "{#90}┌{$1}{$1}┐\u001b[30D Software " },
+        { "type": "os", "key": "{icon} OS", "keyColor": "yellow" },
+        { "type": "kernel", "key": "│ ├{icon}", "keyColor": "yellow" },
+        { "type": "packages", "key": "│ ├{icon}", "keyColor": "yellow" },
+        { "type": "shell", "key": "│ └", "keyColor": "yellow" },
+        { "type": "wm", "key": " DE/WM", "keyColor": "blue" },
+        { "type": "lm", "key": "│ ├{icon}", "keyColor": "blue" },
+        { "type": "terminal", "key": "│ ├{icon}", "keyColor": "blue" },
+        { "type": "terminalfont", "key": "│ ├{icon}", "keyColor": "blue" },
+        {
+            "type": "command",
+            "key": "│ └󰏘",
+            "keyColor": "blue",
+            "text": "name=$(sed -n 's/^name = \"\\(.*\\)\".*/\\1/p' \"$(dirname \"$(cat ~/.cache/theme/neovim-spec)\")/colors.toml\"); printf \"$name \"; for c in 37 36 35 34 33 32 31; do printf \"\\033[${c}m●\"; done"
+        },
+        { "type": "custom", "format": "{#90}└{$1}{$1}┘" },
+        "break",
+
+        // Age / Uptime / Update
+        { "type": "custom", "format": "{#90}┌{$1}{$1}┐\u001b[37D Age / Uptime / Update " },
+        {
+            "type": "command",
+            "key": "󱦟 OS Age",
+            "keyColor": "magenta",
+            "text": "echo $(( ($(date +%s) - $(stat -c %W /)) / 86400 )) days"
+        },
+        { "type": "uptime", "key": "󱫐 Uptime", "keyColor": "magenta" },
+        {
+            "type": "command",
+            "key": "󰚰 Update",
+            "keyColor": "magenta",
+            "text": "d=$(tac /var/log/pacman.log | grep -m1 ' upgraded ' | cut -c2-11); echo \"$(date -d $d +'%-d. %B %Y') ($(( ($(date +%s) - $(date -d $d +%s)) / 86400 )) days ago)\""
+        },
+        { "type": "custom", "format": "{#90}└{$1}{$1}┘" }
+    ]
+}
