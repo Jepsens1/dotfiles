@@ -116,9 +116,10 @@ PanelWindow {
             delegate: Rectangle {
                 id: row
                 required property var modelData
+                readonly property bool picture: modelData.picture ?? false
 
                 width: list.width
-                height: 44
+                height: picture ? 120 : 44
                 radius: Style.radius
                 color: ListView.isCurrentItem ? Theme.gutter : "transparent"
 
@@ -130,6 +131,30 @@ PanelWindow {
                     implicitSize: 26
                     source: Quickshell.iconPath(row.modelData.icon, true)
                 }
+                Process {
+                    running: row.picture
+                    command: ["sh", "-c", 'cliphist decode "$1" | base64 -w0', "sh", row.modelData.id]
+                    stdout: StdioCollector {
+                        onStreamFinished: preview.source = "data:image/png;base64," + text
+                    }
+                }
+
+                Image {
+                    id: preview
+                    anchors.left: icon.right
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    anchors.leftMargin: Style.spaceMedium
+                    anchors.topMargin: Style.spaceSmall
+                    anchors.bottomMargin: Style.spaceSmall
+                    visible: row.picture
+                    fillMode: Image.PreserveAspectFit
+                    horizontalAlignment: Image.AlignLeft
+                    sourceSize.height: 240
+                    asynchronous: true
+                    cache: false
+                }
 
                 BarText {
                     anchors.left: icon.right
@@ -140,6 +165,7 @@ PanelWindow {
                     elide: Text.ElideRight
                     textFormat: Text.PlainText
                     text: row.modelData.name
+                    visible: !row.picture
                 }
                 MouseArea {
                     anchors.fill: parent

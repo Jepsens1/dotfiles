@@ -24,7 +24,8 @@ Singleton {
                 return {
                     id: line.slice(0, tab),
                     name: line.slice(tab + 1),
-                    icon: ""
+                    icon: "",
+                    picture: line.includes("\t[[ binary data")
                 };
             })
         }
