@@ -64,7 +64,7 @@ GRUB puts `linux-lts` first, so set the normal kernel as the default in `/etc/de
 
 ```bash
 GRUB_TOP_LEVEL="/boot/vmlinuz-linux"
-GRUB_TIMEOUT=3
+GRUB_TIMEOUT=10
 ```
 
 Then update the menu:
