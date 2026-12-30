@@ -38,8 +38,8 @@ sudo pacman -Syu timeshift
 sudo systemctl enable --now cronie.service
 ```
 
-- [ ] Open Timeshift and follow "Snapshots" in `README.md`. Use BTRFS mode only if `findmnt /` shows the subvolume `@`
-- [ ] Exclude other big folders that are easy to replace
+- [ ] Open Timeshift and choose the settings from "Snapshots" in `README.md`. Use BTRFS if `findmnt -no FSROOT /` prints `/@`, otherwise RSYNC
+- [ ] RSYNC only: exclude other big folders that are easy to replace
 - [ ] Create a snapshot with the comment "Before migration" and wait until it is done
 - [ ] Reboot, and check that everything still works after the update
 

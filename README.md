@@ -39,12 +39,14 @@ Only one display manager can be enabled. If the machine already uses another one
 
 Timeshift saves the system so a bad update can be undone. `install.sh` installs it and enables `cronie`, which runs the schedule. The settings contain the disk's ID, so they are not in this repo. Open Timeshift once on each machine and choose:
 
-- **Type:** RSYNC. BTRFS mode needs the system in a subvolume named `@`.
+- **Type:** BTRFS if `findmnt -no FSROOT /` prints `/@`, otherwise RSYNC.
 - **Levels:** 5 daily and 3 weekly.
-- **Home folders:** exclude all.
-- **Filters:** exclude `/var/lib/libvirt/images/**`, `/var/cache/pacman/pkg/**`, and `/usr/share/ollama/**`.
+- **Home folders:** exclude all. In BTRFS mode, leave out `@home`.
+- **Filters:** RSYNC only. Exclude `/var/lib/libvirt/images/**`, `/var/cache/pacman/pkg/**`, and `/usr/share/ollama/**`.
 
 Run `sudo timeshift --create --comments "Before update"` before a big update and `sudo timeshift --restore` to go back. Snapshots are on the same disk and leave out `$HOME`, so they do not replace a backup of your own files.
+
+In BTRFS mode, snapshots do not include `/boot` when it is its own partition. If the machine does not start after a restore, start an Arch USB stick, use `arch-chroot`, and install the kernel again.
 
 `system-update` takes a snapshot and then runs `yay -Syu`. The updates button in the bar runs it too.
 
