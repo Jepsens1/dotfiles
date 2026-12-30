@@ -11,6 +11,7 @@ if ! command -v yay >/dev/null; then
     rm -rf "$tmp"
 fi
 
+touch "$HOME/.gitconfig"
 yay -S --needed - <packages.txt
 
 systemctl --user enable app-com.mitchellh.ghostty.service \

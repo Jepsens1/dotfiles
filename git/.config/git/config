@@ -1,0 +1,27 @@
+[commit]
+    verbose = true
+[core]
+    editor = nvim
+    pager = delta
+[delta]
+    navigate = true
+    syntax-theme = ansi
+[diff]
+    algorithm = histogram
+    colorMoved = default
+[fetch]
+    prune = true
+[init]
+    defaultBranch = main
+[interactive]
+    diffFilter = delta --color-only
+[merge]
+    conflictStyle = zdiff3
+[pull]
+    rebase = true
+[push]
+    autoSetupRemote = true
+[rebase]
+    autoStash = true
+[rerere]
+    enabled = true

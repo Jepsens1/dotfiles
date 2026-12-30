@@ -15,6 +15,7 @@ firefox
 fzf
 ghostty
 git
+git-delta
 github-cli
 greetd
 greetd-tuigreet

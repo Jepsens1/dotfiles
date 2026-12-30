@@ -35,6 +35,18 @@ Only one display manager can be enabled. If the machine already uses another one
 
 `ufw` is installed and not enabled. Enable it on a machine you own. Skip that on a work network that already has firewall rules.
 
+## Git
+
+The `git` package holds the shared settings, in `~/.config/git/config`. Name, email, signing key, and login belong in `~/.gitconfig` on each machine, which is not in this repo and wins if both files have the same setting:
+
+```bash
+touch ~/.gitconfig
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+`install.sh` creates the file. Without it, `git config --global` and `gh` write to the shared file. Diffs need `git-delta`.
+
 ## Snapshots
 
 Timeshift saves the system so a bad update can be undone. `install.sh` installs it and enables `cronie`, which runs the schedule. The settings contain the disk's ID, so they are not in this repo. Open Timeshift once on each machine and choose:
