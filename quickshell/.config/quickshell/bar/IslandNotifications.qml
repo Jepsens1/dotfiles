@@ -8,6 +8,12 @@ Item {
     width: Style.cardWidth
     visible: Notifications.count > 0
 
+    // Keeps the wheel from changing the volume behind the list
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.NoButton
+        onWheel: wheel => wheel.accepted = true
+    }
     BarText {
         id: title
         text: "Notifications"
